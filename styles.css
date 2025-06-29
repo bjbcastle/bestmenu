@@ -325,6 +325,128 @@ body {
     box-shadow: none;
 }
 
+.delivery-section {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f0f8ff;
+    border-radius: 10px;
+    border: 2px solid #007bff;
+    display: none;
+}
+
+.delivery-section h3 {
+    color: #007bff;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.delivery-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.delivery-option {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.delivery-option:hover {
+    border-color: #007bff;
+    background: #f8f9fa;
+}
+
+.delivery-option input[type="radio"] {
+    margin-bottom: 8px;
+    transform: scale(1.2);
+}
+
+.delivery-label {
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.delivery-description {
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+.delivery-address-section {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.delivery-address-section h4 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.address-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.address-input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.address-input:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.address-input[type="text"] {
+    min-height: 40px;
+}
+
+.address-input[id="delivery-notes"] {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.confirm-order-btn {
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.confirm-order-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+}
+
+.confirm-order-btn:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
 .whatsapp-section {
     margin-top: 20px;
     padding: 20px;
