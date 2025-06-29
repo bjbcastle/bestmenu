@@ -372,7 +372,7 @@ function createWhatsAppMessage() {
     document.getElementById('order-message').textContent = orderMessage;
     
     // Create WhatsApp link - REPLACE WITH YOUR ACTUAL SHOP NUMBER
-    const phoneNumber = '27123456789'; // Replace this with your shop's WhatsApp number
+    const phoneNumber = '27829434327'; // Replace this with your shop's WhatsApp number
     const whatsappUrl = 'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(orderMessage);
     document.getElementById('whatsapp-link').href = whatsappUrl;
 }
