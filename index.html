@@ -158,6 +158,37 @@
                     Generate WhatsApp Order
                 </button>
 
+                <!-- Delivery Options Section -->
+                <div class="delivery-section" id="delivery-section">
+                    <h3>Delivery Options</h3>
+                    
+                    <div class="delivery-options">
+                        <label class="delivery-option">
+                            <input type="radio" name="delivery_method" value="collection" checked onchange="toggleDeliveryFields()">
+                            <span class="delivery-label">Collection</span>
+                            <span class="delivery-description">Pick up from store</span>
+                        </label>
+                        
+                        <label class="delivery-option">
+                            <input type="radio" name="delivery_method" value="delivery" onchange="toggleDeliveryFields()">
+                            <span class="delivery-label">Delivery</span>
+                            <span class="delivery-description">R30 delivery fee</span>
+                        </label>
+                    </div>
+
+                    <div class="delivery-address-section" id="delivery-address-section" style="display: none;">
+                        <h4>Delivery Address</h4>
+                        <div class="address-form">
+                            <input type="text" id="delivery-address" class="address-input" placeholder="Enter your full delivery address..." required>
+                            <textarea id="delivery-notes" class="address-input" placeholder="Delivery notes (optional): e.g., building name, gate code, directions..."></textarea>
+                        </div>
+                    </div>
+
+                    <button class="confirm-order-btn" onclick="confirmOrder()">
+                        Confirm Order & Generate WhatsApp Message
+                    </button>
+                </div>
+
                 <div class="whatsapp-section" id="whatsapp-section">
                     <h3>Your Order Message</h3>
                     <div class="whatsapp-message" id="order-message"></div>
