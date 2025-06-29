@@ -260,4 +260,59 @@ function updateCartDisplay() {
 }
 
 function generateOrder() {
-    let orderMessage = "🍔 NEW
+    let orderMessage = "🍔 NEW BURGER ORDER 🍔\n\n";
+    let total = 0;
+    
+    cart.forEach((item, index) => {
+        const burgerName = item.type.replace('_', ' ').toUpperCase();
+        const sizeName = item.size.charAt(0).toUpperCase() + item.size.slice(1);
+        const proteinName = item.protein.replace('_', ' ').toUpperCase();
+        
+        orderMessage += `${index + 1}. ${burgerName} - ${sizeName} x${item.quantity}\n`;
+        orderMessage += `   Protein: ${proteinName}\n`;
+        
+        if (item.toppings.length > 0) {
+            orderMessage += `   Toppings: ${item.toppings.map(t => t.replace('_', ' ').toUpperCase()).join(', ')}\n`;
+        }
+        
+        if (item.side !== 'none') {
+            orderMessage += `   Side: ${sideNames[item.side]}\n`;
+        }
+        
+        if (item.comment) {
+            orderMessage += `   Special Instructions: ${item.comment}\n`;
+        }
+        
+        orderMessage += `   Subtotal: R${item.totalPrice}\n\n`;
+        total += item.totalPrice;
+    });
+    
+    orderMessage += `SUBTOTAL: R${total}\n`;
+    orderMessage += "DELIVERY: R30\n";
+    orderMessage += `GRAND TOTAL: R${total + 30}`;
+    
+    // Show WhatsApp section
+    document.getElementById('order-message').textContent = orderMessage;
+    document.getElementById('whatsapp-section').style.display = 'block';
+    
+    // Create WhatsApp link - REPLACE WITH YOUR ACTUAL SHOP NUMBER
+    const phoneNumber = '27123456789'; // Replace this with your shop's WhatsApp number
+    const whatsappUrl = 'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(orderMessage);
+    document.getElementById('whatsapp-link').href = whatsappUrl;
+}
+
+// Event listeners
+document.addEventListener('DOMContentLoaded', function() {
+    // Update quantity when input changes
+    document.getElementById('quantity-input').addEventListener('input', function() {
+        currentConfig.quantity = parseInt(this.value) || 1;
+        updateAddToCartButton();
+    });
+    
+    // Update config when toppings change
+    document.addEventListener('change', function(e) {
+        if (e.target.type === 'checkbox') {
+            updateAddToCartButton();
+        }
+    });
+});
