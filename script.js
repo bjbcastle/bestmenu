@@ -1,198 +1,263 @@
-// Burger Order System JavaScript Functions
+// Global state
+let cart = [];
+let currentConfig = {
+    type: null,
+    size: null,
+    toppings: [],
+    protein: null,
+    side: null,
+    quantity: 1,
+    comment: ''
+};
 
-function changeQuantity(type, change) {
-    var input = document.getElementById(type + '_quantity');
-    var value = parseInt(input.value) + change;
-    if (value < 0) value = 0;
+// Pricing data
+const prices = {
+    best_classic: { single: 60, double: 85, triple: 110, max: 85, ultra: 135 },
+    best_topped: { single: 75, double: 99, triple: 125, max: 99, ultra: 149 },
+    makulu_classic: { single: 75, double: 99, triple: 125, max: 99, ultra: 149 },
+    makulu_topped: { single: 75, double: 99, triple: 125, max: 99, ultra: 149 }
+};
+
+const sidesPricing = {
+    none: 0,
+    regular_fries: 20,
+    medium_fries: 30,
+    large_fries: 40,
+    onion_strings: 40,
+    chips_onion_45: 45,
+    chips_strings_soda_60: 60,
+    chips_strings_milkshake_60: 60,
+    chips_strings_gourmet_shake_99: 99
+};
+
+const sideNames = {
+    none: "No Side",
+    regular_fries: "Regular Fries",
+    medium_fries: "Medium Fries", 
+    large_fries: "Large Fries",
+    onion_strings: "Onion Strings",
+    chips_onion_45: "Chips & Onion Strings",
+    chips_strings_soda_60: "Chips & Strings + Soda",
+    chips_strings_milkshake_60: "Chips & Strings + Milkshake",
+    chips_strings_gourmet_shake_99: "Chips & Strings + Gourmet Shake"
+};
+
+function selectBurgerType(type) {
+    // Clear previous selections
+    document.querySelectorAll('.burger-type-card').forEach(card => {
+        card.classList.remove('selected');
+    });
+    
+    // Select current type
+    event.target.closest('.burger-type-card').classList.add('selected');
+    currentConfig.type = type;
+    
+    // Show size options
+    showSizeOptions(type);
+    showNextSections();
+    updateAddToCartButton();
+}
+
+function showSizeOptions(type) {
+    const sizeSection = document.getElementById('size-section');
+    const sizeOptions = document.getElementById('size-options');
+    
+    sizeOptions.innerHTML = '';
+    const burgerPrices = prices[type];
+    
+    Object.entries(burgerPrices).forEach(([size, price]) => {
+        const button = document.createElement('div');
+        button.className = 'option-btn';
+        button.onclick = () => selectSize(size);
+        button.innerHTML = `${size.charAt(0).toUpperCase() + size.slice(1)}<br><small>R${price}</small>`;
+        sizeOptions.appendChild(button);
+    });
+    
+    sizeSection.style.display = 'block';
+}
+
+function selectSize(size) {
+    document.querySelectorAll('#size-options .option-btn').forEach(btn => {
+        btn.classList.remove('selected');
+    });
+    event.target.classList.add('selected');
+    currentConfig.size = size;
+    updateAddToCartButton();
+}
+
+function showNextSections() {
+    // Show toppings section only for topped burgers
+    const toppingsSection = document.getElementById('toppings-section');
+    if (currentConfig.type && currentConfig.type.includes('topped')) {
+        toppingsSection.style.display = 'block';
+    } else {
+        toppingsSection.style.display = 'none';
+        currentConfig.toppings = [];
+    }
+    
+    // Show other sections
+    document.getElementById('protein-section').style.display = 'block';
+    document.getElementById('side-section').style.display = 'block';
+    document.getElementById('quantity-section').style.display = 'block';
+    document.getElementById('comment-section').style.display = 'block';
+    
+    // Set defaults
+    if (!currentConfig.protein) {
+        selectProtein('pure_beef');
+    }
+    if (!currentConfig.side) {
+        selectSide('none');
+    }
+}
+
+function selectProtein(protein) {
+    document.querySelectorAll('#protein-section .option-btn').forEach(btn => {
+        btn.classList.remove('selected');
+    });
+    event.target.classList.add('selected');
+    currentConfig.protein = protein;
+    updateAddToCartButton();
+}
+
+function selectSide(side) {
+    document.querySelectorAll('#side-section .option-btn').forEach(btn => {
+        btn.classList.remove('selected');
+    });
+    event.target.classList.add('selected');
+    currentConfig.side = side;
+    updateAddToCartButton();
+}
+
+function changeQuantity(change) {
+    const input = document.getElementById('quantity-input');
+    let value = parseInt(input.value) + change;
+    if (value < 1) value = 1;
     input.value = value;
-    updateTotal();
+    currentConfig.quantity = value;
+    updateAddToCartButton();
 }
 
-function updateTotal() {
-    var total = 0;
-    var orderDetails = '';
+function updateAddToCartButton() {
+    const button = document.getElementById('add-to-cart-btn');
+    const isComplete = currentConfig.type && currentConfig.size && currentConfig.protein && currentConfig.side !== null;
     
-    // Calculate BEST Plain burger total
-    var bestPlainQuantity = parseInt(document.getElementById('best_plain_quantity').value) || 0;
-    var bestPlainSize = document.querySelector('input[name="best_plain_size"]:checked');
-    if (bestPlainSize && bestPlainQuantity > 0) {
-        var price = parseInt(bestPlainSize.dataset.price);
-        var subtotal = price * bestPlainQuantity;
-        total += subtotal;
-        orderDetails += 'BEST Plain ' + bestPlainSize.value.toUpperCase() + ' x' + bestPlainQuantity + ' = R' + subtotal + '<br>';
+    button.disabled = !isComplete;
+    
+    if (isComplete) {
+        const basePrice = prices[currentConfig.type][currentConfig.size];
+        const sidePrice = sidesPricing[currentConfig.side];
+        const totalPrice = (basePrice + sidePrice) * currentConfig.quantity;
+        button.textContent = `Add to Cart - R${totalPrice}`;
+    } else {
+        button.textContent = 'Add to Cart';
     }
-    
-    // Calculate BEST Topped burger total
-    var bestToppedQuantity = parseInt(document.getElementById('best_topped_quantity').value) || 0;
-    var bestToppedSize = document.querySelector('input[name="best_topped_size"]:checked');
-    if (bestToppedSize && bestToppedQuantity > 0) {
-        var price = parseInt(bestToppedSize.dataset.price);
-        var subtotal = price * bestToppedQuantity;
-        total += subtotal;
-        orderDetails += 'BEST With Toppings ' + bestToppedSize.value.toUpperCase() + ' x' + bestToppedQuantity + ' = R' + subtotal + '<br>';
-        
-        // Show selected toppings
-        var bestToppings = document.querySelectorAll('input[name="best_toppings"]:checked');
-        if (bestToppings.length > 0) {
-            orderDetails += '&nbsp;&nbsp;&nbsp;&nbsp;Toppings: ';
-            var toppingNames = [];
-            for (var i = 0; i < bestToppings.length; i++) {
-                toppingNames.push(bestToppings[i].value.replace('_', ' '));
-            }
-            orderDetails += toppingNames.join(', ') + '<br>';
-        }
-    }
-    
-    // Calculate MAKULU Plain burger total
-    var makuluPlainQuantity = parseInt(document.getElementById('makulu_plain_quantity').value) || 0;
-    var makuluPlainSize = document.querySelector('input[name="makulu_plain_size"]:checked');
-    if (makuluPlainSize && makuluPlainQuantity > 0) {
-        var price = parseInt(makuluPlainSize.dataset.price);
-        var subtotal = price * makuluPlainQuantity;
-        total += subtotal;
-        orderDetails += 'MAKULU Plain ' + makuluPlainSize.value.toUpperCase() + ' x' + makuluPlainQuantity + ' = R' + subtotal + '<br>';
-    }
-    
-    // Calculate MAKULU Topped burger total
-    var makuluToppedQuantity = parseInt(document.getElementById('makulu_topped_quantity').value) || 0;
-    var makuluToppedSize = document.querySelector('input[name="makulu_topped_size"]:checked');
-    if (makuluToppedSize && makuluToppedQuantity > 0) {
-        var price = parseInt(makuluToppedSize.dataset.price);
-        var subtotal = price * makuluToppedQuantity;
-        total += subtotal;
-        orderDetails += 'MAKULU With Toppings ' + makuluToppedSize.value.toUpperCase() + ' x' + makuluToppedQuantity + ' = R' + subtotal + '<br>';
-        
-        // Show selected toppings
-        var makuluToppings = document.querySelectorAll('input[name="makulu_toppings"]:checked');
-        if (makuluToppings.length > 0) {
-            orderDetails += '&nbsp;&nbsp;&nbsp;&nbsp;Toppings: ';
-            var toppingNames = [];
-            for (var i = 0; i < makuluToppings.length; i++) {
-                toppingNames.push(makuluToppings[i].value.replace('_', ' '));
-            }
-            orderDetails += toppingNames.join(', ') + '<br>';
-        }
-    }
-    
-    // Add meal cost
-    var meal = document.querySelector('input[name="meal"]:checked');
-    if (meal && meal.dataset.price) {
-        var totalBurgers = bestPlainQuantity + bestToppedQuantity + makuluPlainQuantity + makuluToppedQuantity;
-        if (totalBurgers > 0) {
-            var mealPrice = parseInt(meal.dataset.price) * totalBurgers;
-            total += mealPrice;
-            orderDetails += 'Meal upgrade x' + totalBurgers + ' = R' + mealPrice + '<br>';
-        }
-    }
-    
-    // Update display
-    document.getElementById('total').textContent = 'Total: R' + total;
-    document.getElementById('order-details').innerHTML = orderDetails || 'Your order will appear here...';
 }
 
-function generateOrder() {
-    var orderMessage = "🍔 NEW BURGER ORDER 🍔\n\n";
-    var hasItems = false;
+function addToCart() {
+    // Get selected toppings
+    const toppings = [];
+    document.querySelectorAll('#toppings-section input[type="checkbox"]:checked').forEach(checkbox => {
+        toppings.push(checkbox.value);
+    });
     
-    // BEST Plain burger
-    var bestPlainQuantity = parseInt(document.getElementById('best_plain_quantity').value) || 0;
-    var bestPlainSize = document.querySelector('input[name="best_plain_size"]:checked');
-    if (bestPlainSize && bestPlainQuantity > 0) {
-        var price = parseInt(bestPlainSize.dataset.price);
-        orderMessage += 'BEST Burger (Plain) - ' + bestPlainSize.value.toUpperCase() + ' x' + bestPlainQuantity + ' = R' + (price * bestPlainQuantity) + '\n';
-        hasItems = true;
-    }
+    // Get comment
+    const comment = document.getElementById('comment-input').value.trim();
     
-    // BEST Topped burger
-    var bestToppedQuantity = parseInt(document.getElementById('best_topped_quantity').value) || 0;
-    var bestToppedSize = document.querySelector('input[name="best_topped_size"]:checked');
-    if (bestToppedSize && bestToppedQuantity > 0) {
-        var price = parseInt(bestToppedSize.dataset.price);
-        orderMessage += 'BEST Burger (With Toppings) - ' + bestToppedSize.value.toUpperCase() + ' x' + bestToppedQuantity + ' = R' + (price * bestToppedQuantity) + '\n';
-        
-        var bestToppings = document.querySelectorAll('input[name="best_toppings"]:checked');
-        if (bestToppings.length > 0) {
-            orderMessage += "   Toppings: ";
-            var toppingNames = [];
-            for (var i = 0; i < bestToppings.length; i++) {
-                toppingNames.push(bestToppings[i].value.replace('_', ' ').toUpperCase());
-            }
-            orderMessage += toppingNames.join(', ') + '\n';
-        }
-        hasItems = true;
-    }
+    // Create cart item
+    const cartItem = {
+        id: Date.now(),
+        type: currentConfig.type,
+        size: currentConfig.size,
+        toppings: toppings,
+        protein: currentConfig.protein,
+        side: currentConfig.side,
+        quantity: currentConfig.quantity,
+        comment: comment,
+        basePrice: prices[currentConfig.type][currentConfig.size],
+        sidePrice: sidesPricing[currentConfig.side],
+        totalPrice: (prices[currentConfig.type][currentConfig.size] + sidesPricing[currentConfig.side]) * currentConfig.quantity
+    };
     
-    // MAKULU Plain burger
-    var makuluPlainQuantity = parseInt(document.getElementById('makulu_plain_quantity').value) || 0;
-    var makuluPlainSize = document.querySelector('input[name="makulu_plain_size"]:checked');
-    if (makuluPlainSize && makuluPlainQuantity > 0) {
-        var price = parseInt(makuluPlainSize.dataset.price);
-        orderMessage += 'MAKULU Burger (Plain) - ' + makuluPlainSize.value.toUpperCase() + ' x' + makuluPlainQuantity + ' = R' + (price * makuluPlainQuantity) + '\n';
-        hasItems = true;
-    }
+    cart.push(cartItem);
+    updateCartDisplay();
+    resetForm();
+}
+
+function resetForm() {
+    // Reset selections
+    document.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+    document.getElementById('comment-input').value = '';
+    document.getElementById('quantity-input').value = 1;
     
-    // MAKULU Topped burger
-    var makuluToppedQuantity = parseInt(document.getElementById('makulu_topped_quantity').value) || 0;
-    var makuluToppedSize = document.querySelector('input[name="makulu_topped_size"]:checked');
-    if (makuluToppedSize && makuluToppedQuantity > 0) {
-        var price = parseInt(makuluToppedSize.dataset.price);
-        orderMessage += 'MAKULU Burger (With Toppings) - ' + makuluToppedSize.value.toUpperCase() + ' x' + makuluToppedQuantity + ' = R' + (price * makuluToppedQuantity) + '\n';
-        
-        var makuluToppings = document.querySelectorAll('input[name="makulu_toppings"]:checked');
-        if (makuluToppings.length > 0) {
-            orderMessage += "   Toppings: ";
-            var toppingNames = [];
-            for (var i = 0; i < makuluToppings.length; i++) {
-                toppingNames.push(makuluToppings[i].value.replace('_', ' ').toUpperCase());
-            }
-            orderMessage += toppingNames.join(', ') + '\n';
-        }
-        hasItems = true;
-    }
+    // Hide sections
+    ['size-section', 'toppings-section', 'protein-section', 'side-section', 'quantity-section', 'comment-section'].forEach(id => {
+        document.getElementById(id).style.display = 'none';
+    });
     
-    if (!hasItems) {
-        alert('Please select at least one burger to order!');
+    // Reset config
+    currentConfig = {
+        type: null,
+        size: null,
+        toppings: [],
+        protein: null,
+        side: null,
+        quantity: 1,
+        comment: ''
+    };
+    
+    updateAddToCartButton();
+}
+
+function removeFromCart(itemId) {
+    cart = cart.filter(item => item.id !== itemId);
+    updateCartDisplay();
+}
+
+function updateCartDisplay() {
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    
+    if (cart.length === 0) {
+        cartItems.innerHTML = '<div class="empty-cart"><p>Your cart is empty</p><p>Start building your burger!</p></div>';
+        cartTotal.textContent = 'Total: R0';
+        checkoutBtn.disabled = true;
         return;
     }
     
-    // Add protein choice
-    var protein = document.querySelector('input[name="protein"]:checked');
-    if (protein) {
-        orderMessage += '\nProtein: ' + protein.value.replace('_', ' ').toUpperCase() + '\n';
-    }
+    let html = '';
+    let total = 0;
     
-    // Add meal
-    var meal = document.querySelector('input[name="meal"]:checked');
-    if (meal && meal.value !== 'none') {
-        var totalBurgers = bestPlainQuantity + bestToppedQuantity + makuluPlainQuantity + makuluToppedQuantity;
-        if (totalBurgers > 0) {
-            var mealPrice = parseInt(meal.dataset.price) * totalBurgers;
-            orderMessage += '\nMeal: ' + meal.value.replace(/_/g, ' ').toUpperCase() + ' = R' + mealPrice + '\n';
-        }
-    }
+    cart.forEach(item => {
+        const burgerName = item.type.replace('_', ' ').toUpperCase();
+        const sizeName = item.size.charAt(0).toUpperCase() + item.size.slice(1);
+        const proteinName = item.protein.replace('_', ' ').toUpperCase();
+        const sideName = sideNames[item.side];
+        
+        html += `
+            <div class="cart-item">
+                <button class="remove-item-btn" onclick="removeFromCart(${item.id})">×</button>
+                <div class="cart-item-header">
+                    <div class="cart-item-name">${burgerName} - ${sizeName}</div>
+                    <div class="cart-item-price">R${item.totalPrice}</div>
+                </div>
+                <div class="cart-item-details">
+                    Protein: ${proteinName}<br>
+                    ${item.side !== 'none' ? `Side: ${sideName}<br>` : ''}
+                    Quantity: ${item.quantity}
+                    ${item.toppings.length > 0 ? `<br>Toppings: ${item.toppings.map(t => t.replace('_', ' ')).join(', ')}` : ''}
+                </div>
+                ${item.comment ? `<div class="cart-item-comment">"${item.comment}"</div>` : ''}
+            </div>
+        `;
+        total += item.totalPrice;
+    });
     
-    // Add total
-    var total = document.getElementById('total').textContent;
-    orderMessage += '\n' + total + '\n';
-    orderMessage += "\nDelivery: R30\n";
-    orderMessage += 'GRAND TOTAL: R' + (parseInt(total.split('R')[1]) + 30);
-    
-    // Show WhatsApp section
-    document.getElementById('order-message').textContent = orderMessage;
-    document.getElementById('whatsapp-section').style.display = 'block';
-    
-    // Create WhatsApp link - REPLACE WITH YOUR ACTUAL SHOP NUMBER
-    var phoneNumber = '27123456789'; // Replace this with your shop's WhatsApp number
-    var whatsappUrl = 'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(orderMessage);
-    document.getElementById('whatsapp-link').href = whatsappUrl;
+    cartItems.innerHTML = html;
+    cartTotal.textContent = `Total: R${total}`;
+    checkoutBtn.disabled = false;
 }
 
-// Add event listeners when page loads
-document.addEventListener('DOMContentLoaded', function() {
-    // Add event listeners to update total when selections change
-    document.addEventListener('change', updateTotal);
-    document.addEventListener('input', updateTotal);
-    
-    // Initialize total on page load
-    updateTotal();
-});
+function generateOrder() {
+    let orderMessage = "🍔 NEW
