@@ -260,6 +260,64 @@ function updateCartDisplay() {
 }
 
 function generateOrder() {
+    if (cart.length === 0) {
+        alert('Please add items to your cart before generating an order!');
+        return;
+    }
+    
+    // Show delivery options section instead of immediately generating WhatsApp message
+    document.getElementById('delivery-section').style.display = 'block';
+    document.getElementById('whatsapp-section').style.display = 'none';
+    
+    // Scroll to delivery section
+    document.getElementById('delivery-section').scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'center' 
+    });
+}
+
+function toggleDeliveryFields() {
+    const deliveryMethod = document.querySelector('input[name="delivery_method"]:checked').value;
+    const addressSection = document.getElementById('delivery-address-section');
+    
+    if (deliveryMethod === 'delivery') {
+        addressSection.style.display = 'block';
+    } else {
+        addressSection.style.display = 'none';
+        // Clear address fields when collection is selected
+        document.getElementById('delivery-address').value = '';
+        document.getElementById('delivery-notes').value = '';
+    }
+}
+
+function confirmOrder() {
+    const deliveryMethod = document.querySelector('input[name="delivery_method"]:checked').value;
+    
+    // If delivery is selected, validate address
+    if (deliveryMethod === 'delivery') {
+        const address = document.getElementById('delivery-address').value.trim();
+        if (!address) {
+            alert('Please enter a delivery address.');
+            document.getElementById('delivery-address').focus();
+            return;
+        }
+    }
+    
+    // Generate the final WhatsApp message
+    createWhatsAppMessage();
+    
+    // Hide delivery section and show WhatsApp section
+    document.getElementById('delivery-section').style.display = 'none';
+    document.getElementById('whatsapp-section').style.display = 'block';
+    
+    // Scroll to WhatsApp section
+    document.getElementById('whatsapp-section').scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'center' 
+    });
+}
+
+function createWhatsAppMessage() {
     let orderMessage = "🍔 NEW BURGER ORDER 🍔\n\n";
     let total = 0;
     
@@ -288,12 +346,30 @@ function generateOrder() {
     });
     
     orderMessage += `SUBTOTAL: R${total}\n`;
-    orderMessage += "DELIVERY: R30\n";
-    orderMessage += `GRAND TOTAL: R${total + 30}`;
+    
+    // Add delivery information
+    const deliveryMethod = document.querySelector('input[name="delivery_method"]:checked').value;
+    
+    if (deliveryMethod === 'delivery') {
+        const address = document.getElementById('delivery-address').value.trim();
+        const notes = document.getElementById('delivery-notes').value.trim();
+        
+        orderMessage += "DELIVERY: R30\n";
+        orderMessage += `GRAND TOTAL: R${total + 30}\n\n`;
+        orderMessage += "📍 DELIVERY ADDRESS:\n";
+        orderMessage += `${address}\n`;
+        
+        if (notes) {
+            orderMessage += `\n📝 DELIVERY NOTES:\n${notes}\n`;
+        }
+    } else {
+        orderMessage += "COLLECTION: R0\n";
+        orderMessage += `GRAND TOTAL: R${total}\n\n`;
+        orderMessage += "🏪 COLLECTION: Pick up from store\n";
+    }
     
     // Show WhatsApp section
     document.getElementById('order-message').textContent = orderMessage;
-    document.getElementById('whatsapp-section').style.display = 'block';
     
     // Create WhatsApp link - REPLACE WITH YOUR ACTUAL SHOP NUMBER
     const phoneNumber = '27123456789'; // Replace this with your shop's WhatsApp number
