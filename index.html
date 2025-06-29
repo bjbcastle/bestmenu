@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger Order System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>BURGERS</h1>
+            <p>Order your favorite burgers online</p>
+        </div>
+
+        <div class="menu-section">
+            <h2 class="section-title">Choose Your Burger</h2>
+            
+            <div class="burger-grid">
+                <!-- BEST Burger - Plain -->
+                <div class="burger-card">
+                    <div class="burger-type">BEST Burger - Plain</div>
+                    <div class="burger-sizes">
+                        <label class="size-option">
+                            <input type="radio" name="best_plain_size" value="single" data-price="60">
+                            <span class="size-label">Single</span>
+                            <span class="price">R60</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="best_plain_size" value="double" data-price="85">
+                            <span class="size-label">Double</span>
+                            <span class="price">R85</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="best_plain_size" value="triple" data-price="110">
+                            <span class="size-label">Triple</span>
+                            <span class="price">R110</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="best_plain_size" value="max" data-price="85">
+                            <span class="size-label">Max</span>
+                            <span class="price">R85</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="best_plain_size" value="ultra" data-price="135">
+                            <span class="size-label">Ultra</span>
+                            <span class="price">R135</span>
+                        </label>
+                    </div>
+                    <div class="quantity-section">
+                        <span>Quantity:</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="changeQuantity('best_plain', -1)">-</button>
+                            <input type="number" id="best_plain_quantity" class="quantity-input" value="0" min="0">
+                            <button class="quantity-btn" onclick="changeQuantity('best_plain', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BEST Burger - With Toppings -->
+                <div class="burger-card">
+                    <div class="burger-type">BEST Burger - With Toppings</div>
+                    <div class="burger-sizes">
+                        <label class="size-option">
+                            <input type="radio" name="best_topped_size" value="single" data-price="75">
+                            <span class="size-label">Single</span>
+                            <span class="price">R75</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="best_topped_size" value="double" data-price="99">
+                            <span class="size-label">Double</span>
+                            <span class="price">R99</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="best_topped_size" value="triple" data-price="125">
+                            <span class="size-label">Triple</span>
+                            <span class="price">R125</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="best_topped_size" value="max" data-price="99">
+                            <span class="size-label">Max</span>
+                            <span class="price">R99</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="best_topped_size" value="ultra" data-price="149">
+                            <span class="size-label">Ultra</span>
+                            <span class="price">R149</span>
+                        </label>
+                    </div>
+                    <div class="quantity-section">
+                        <span>Quantity:</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="changeQuantity('best_topped', -1)">-</button>
+                            <input type="number" id="best_topped_quantity" class="quantity-input" value="0" min="0">
+                            <button class="quantity-btn" onclick="changeQuantity('best_topped', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="toppings-section">
+                        <h4 class="toppings-title">Select Toppings for Topped Burgers</h4>
+                        <div class="toppings-grid">
+                            <label class="topping-option">
+                                <input type="checkbox" name="best_toppings" value="extra_cheese">
+                                Extra Cheese
+                            </label>
+                            <label class="topping-option">
+                                <input type="checkbox" name="best_toppings" value="bacon_cheese">
+                                Bacon & Cheese
+                            </label>
+                            <label class="topping-option">
+                                <input type="checkbox" name="best_toppings" value="jalapeno_cheese">
+                                Jalapeño Cheese
+                            </label>
+                            <label class="topping-option">
+                                <input type="checkbox" name="best_toppings" value="pine_cheese">
+                                Pine & Cheese
+                            </label>
+                            <label class="topping-option">
+                                <input type="checkbox" name="best_toppings" value="bacon_guac">
+                                Bacon & Guac
+                            </label>
+                            <label class="topping-option">
+                                <input type="checkbox" name="best_toppings" value="bbq_bacon">
+                                BBQ Bacon
+                            </label>
+                            <label class="topping-option">
+                                <input type="checkbox" name="best_toppings" value="old_school">
+                                Old School
+                            </label>
+                            <label class="topping-option">
+                                <input type="checkbox" name="best_toppings" value="bacon_egg">
+                                Bacon & Egg
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAKULU Burger - Plain -->
+                <div class="burger-card">
+                    <div class="burger-type">MAKULU Burger - Plain</div>
+                    <div class="burger-sizes">
+                        <label class="size-option">
+                            <input type="radio" name="makulu_plain_size" value="single" data-price="75">
+                            <span class="size-label">Single</span>
+                            <span class="price">R75</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="makulu_plain_size" value="double" data-price="99">
+                            <span class="size-label">Double</span>
+                            <span class="price">R99</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="makulu_plain_size" value="triple" data-price="125">
+                            <span class="size-label">Triple</span>
+                            <span class="price">R125</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="makulu_plain_size" value="max" data-price="99">
+                            <span class="size-label">Max</span>
+                            <span class="price">R99</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="makulu_plain_size" value="ultra" data-price="149">
+                            <span class="size-label">Ultra</span>
+                            <span class="price">R149</span>
+                        </label>
+                    </div>
+                    <div class="quantity-section">
+                        <span>Quantity:</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="changeQuantity('makulu_plain', -1)">-</button>
+                            <input type="number" id="makulu_plain_quantity" class="quantity-input" value="0" min="0">
+                            <button class="quantity-btn" onclick="changeQuantity('makulu_plain', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAKULU Burger - With Toppings -->
+                <div class="burger-card">
+                    <div class="burger-type">MAKULU Burger - With Toppings</div>
+                    <div class="burger-sizes">
+                        <label class="size-option">
+                            <input type="radio" name="makulu_topped_size" value="single" data-price="75">
+                            <span class="size-label">Single</span>
+                            <span class="price">R75</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="makulu_topped_size" value="double" data-price="99">
+                            <span class="size-label">Double</span>
+                            <span class="price">R99</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="makulu_topped_size" value="triple" data-price="125">
+                            <span class="size-label">Triple</span>
+                            <span class="price">R125</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="makulu_topped_size" value="max" data-price="99">
+                            <span class="size-label">Max</span>
+                            <span class="price">R99</span>
+                        </label>
+                        <label class="size-option">
+                            <input type="radio" name="makulu_topped_size" value="ultra" data-price="149">
+                            <span class="size-label">Ultra</span>
+                            <span class="price">R149</span>
+                        </label>
+                    </div>
+                    <div class="quantity-section">
+                        <span>Quantity:</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="changeQuantity('makulu_topped', -1)">-</button>
+                            <input type="number" id="makulu_topped_quantity" class="quantity-input" value="0" min="0">
+                            <button class="quantity-btn" onclick="changeQuantity('makulu_topped', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="toppings-section">
+                        <h4 class="toppings-title">Select Toppings for Topped Burgers</h4>
+                        <div class="toppings-grid">
+                            <label class="topping-option">
+                                <input type="checkbox" name="makulu_toppings" value="extra_cheese">
+                                Extra Cheese
+                            </label>
+                            <label class="topping-option">
+                                <input type="checkbox" name="makulu_toppings" value="bacon_cheese">
+                                Bacon & Cheese
+                            </label>
+                            <label class="topping-option">
+                                <input type="checkbox" name="makulu_toppings" value="jalapeno_cheese">
+                                Jalapeño Cheese
+                            </label>
+                            <label class="topping-option">
+                                <input type="checkbox" name="makulu_toppings" value="pine_cheese">
+                                Pine & Cheese
+                            </label>
+                            <label class="topping-option">
+                                <input type="checkbox" name="makulu_toppings" value="bacon_guac">
+                                Bacon & Guac
+                            </label>
+                            <label class="topping-option">
+                                <input type="checkbox" name="makulu_toppings" value="bbq_bacon">
+                                BBQ Bacon
+                            </label>
+                            <label class="topping-option">
+                                <input type="checkbox" name="makulu_toppings" value="old_school">
+                                Old School
+                            </label>
+                            <label class="topping-option">
+                                <input type="checkbox" name="makulu_toppings" value="bacon_egg">
+                                Bacon & Egg
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="protein-section">
+                <h3 class="section-title">Protein Choice</h3>
+                <div class="protein-options">
+                    <label class="protein-option">
+                        <input type="radio" name="protein" value="pure_beef" checked>
+                        100% Pure Beef
+                    </label>
+                    <label class="protein-option">
+                        <input type="radio" name="protein" value="fried_chicken">
+                        Fried Chicken
+                    </label>
+                    <label class="protein-option">
+                        <input type="radio" name="protein" value="grilled_chicken">
+                        Grilled Chicken
+                    </label>
+                    <label class="protein-option">
+                        <input type="radio" name="protein" value="portuguese_chicken">
+                        Portuguese Chicken
+                    </label>
+                    <label class="protein-option">
+                        <input type="radio" name="protein" value="vegetarian">
+                        Vegetarian
+                    </label>
+                </div>
+            </div>
+
+            <div class="meal-section">
+                <h3 class="section-title">Make It A Meal</h3>
+                <div class="meal-options">
+                    <label class="meal-option">
+                        <input type="radio" name="meal" value="none" checked>
+                        No Meal
+                    </label>
+                    <label class="meal-option">
+                        <input type="radio" name="meal" value="chips_onion_45" data-price="45">
+                        Chips & Onion Strings (+R45)
+                    </label>
+                    <label class="meal-option">
+                        <input type="radio" name="meal" value="chips_strings_soda_60" data-price="60">
+                        Chips & Strings + Soda (+R60)
+                    </label>
+                    <label class="meal-option">
+                        <input type="radio" name="meal" value="chips_strings_milkshake_60" data-price="60">
+                        Chips & Strings + Milkshake (+R60)
+                    </label>
+                    <label class="meal-option">
+                        <input type="radio" name="meal" value="chips_strings_gourmet_shake_99" data-price="99">
+                        Chips & Strings + Gourmet Shake (+R99)
+                    </label>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <div class="order-total" id="total">Total: R0</div>
+                <div class="order-details" id="order-details">Your order will appear here...</div>
+                <button class="order-button" onclick="generateOrder()">Generate WhatsApp Order</button>
+            </div>
+
+            <div class="whatsapp-section" id="whatsapp-section">
+                <h3>Your Order Message</h3>
+                <div class="whatsapp-message" id="order-message"></div>
+                <a href="#" class="whatsapp-button" id="whatsapp-link" target="_blank">Send via WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
