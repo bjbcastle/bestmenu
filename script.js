@@ -237,9 +237,11 @@ function updateCartDisplay() {
         
         html += `
             <div class="cart-item">
-                <button class="remove-item-btn" onclick="removeFromCart(${item.id})">×</button>
                 <div class="cart-item-header">
-                    <div class="cart-item-name">${burgerName} - ${sizeName}</div>
+                    <div class="cart-item-name-section">
+                        <button class="remove-item-btn" onclick="removeFromCart(${item.id})">×</button>
+                        <div class="cart-item-name">${burgerName} - ${sizeName}</div>
+                    </div>
                     <div class="cart-item-price">R${item.totalPrice}</div>
                 </div>
                 <div class="cart-item-details">
