@@ -12,10 +12,10 @@ let currentConfig = {
 
 // Pricing data
 const prices = {
-    best_classic: { single: 60, double: 85, triple: 110, max: 85, ultra: 135 },
-    best_topped: { single: 75, double: 99, triple: 125, max: 99, ultra: 149 },
-    makulu_classic: { single: 75, double: 99, triple: 125, max: 99, ultra: 149 },
-    makulu_topped: { single: 75, double: 99, triple: 125, max: 99, ultra: 149 }
+    best_classic: { single: 60, double: 85, triple: 110 },
+    best_topped: { single: 75, double: 99, triple: 125 },
+    makulu_classic: { max: 85, ultra: 135 },
+    makulu_topped: { max: 99, ultra: 149 }
 };
 
 const sidesPricing = {
