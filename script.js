@@ -20,26 +20,30 @@ const prices = {
 
 const sidesPricing = {
     none: 0,
-    regular_fries: 20,
-    medium_fries: 30,
-    large_fries: 40,
-    onion_strings: 40,
-    chips_onion_45: 45,
-    chips_strings_soda_60: 60,
-    chips_strings_milkshake_60: 60,
-    chips_strings_gourmet_shake_99: 99
+    meal_45: 45,
+    meal_60: 60,
+    meal_80: 80,
+    meal_99: 99,
+    regular_chips: 20,
+    medium_chips: 30,
+    large_chips: 40,
+    onion_rings: 30,
+    coleslaw_regular: 20,
+    coleslaw_large: 35
 };
 
 const sideNames = {
     none: "No Side",
-    regular_fries: "Regular Fries",
-    medium_fries: "Medium Fries", 
-    large_fries: "Large Fries",
-    onion_strings: "Onion Strings",
-    chips_onion_45: "Chips & Onion Strings",
-    chips_strings_soda_60: "Chips & Strings + Soda",
-    chips_strings_milkshake_60: "Chips & Strings + Milkshake",
-    chips_strings_gourmet_shake_99: "Chips & Strings + Gourmet Shake"
+    meal_45: "Make it a Meal +R45",
+    meal_60: "Make it a Meal +R60", 
+    meal_80: "Make it a Meal +R80",
+    meal_99: "Make it a Meal +R99",
+    regular_chips: "Regular Chips",
+    medium_chips: "Medium Chips",
+    large_chips: "Large Chips",
+    onion_rings: "Onion Rings",
+    coleslaw_regular: "Regular Coleslaw",
+    coleslaw_large: "Large Coleslaw"
 };
 
 function selectBurgerType(type) {
