@@ -148,8 +148,8 @@ function updateAddToCartButton() {
     button.disabled = !isComplete;
     
     if (isComplete) {
-        const basePrice = prices[currentConfig.type][currentConfig.size];
-        const sidePrice = sidesPricing[currentConfig.side];
+        const basePrice = prices[currentConfig.type][currentConfig.size] || 0;
+        const sidePrice = sidesPricing[currentConfig.side] || 0;
         const totalPrice = (basePrice + sidePrice) * currentConfig.quantity;
         button.textContent = `Add to Cart - R${totalPrice}`;
     } else {
@@ -167,6 +167,11 @@ function addToCart() {
     // Get comment
     const comment = document.getElementById('comment-input').value.trim();
     
+    // Get pricing and ensure it's valid
+    const basePrice = prices[currentConfig.type][currentConfig.size] || 0;
+    const sidePrice = sidesPricing[currentConfig.side] || 0;
+    const totalPrice = (basePrice + sidePrice) * currentConfig.quantity;
+    
     // Create cart item
     const cartItem = {
         id: Date.now(),
@@ -177,9 +182,9 @@ function addToCart() {
         side: currentConfig.side,
         quantity: currentConfig.quantity,
         comment: comment,
-        basePrice: prices[currentConfig.type][currentConfig.size],
-        sidePrice: sidesPricing[currentConfig.side],
-        totalPrice: (prices[currentConfig.type][currentConfig.size] + sidesPricing[currentConfig.side]) * currentConfig.quantity
+        basePrice: basePrice,
+        sidePrice: sidePrice,
+        totalPrice: totalPrice
     };
     
     cart.push(cartItem);
@@ -252,7 +257,7 @@ function updateCartDisplay() {
                     Protein: ${proteinName}<br>
                     ${item.side !== 'none' ? `Side: ${sideName}<br>` : ''}
                     Quantity: ${item.quantity}
-                    ${item.toppings.length > 0 ? `<br>Toppings: ${item.toppings.map(t => t.replace('_', ' ')).join(', ')}` : ''}
+                    ${item.toppings.length > 0 ? `<br>Toppings: ${item.toppings.map(t => t.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())).join(', ')}` : ''}
                 </div>
                 ${item.comment ? `<div class="cart-item-comment">"${item.comment}"</div>` : ''}
             </div>
@@ -328,15 +333,15 @@ function createWhatsAppMessage() {
     let total = 0;
     
     cart.forEach((item, index) => {
-        const burgerName = item.type.replace('_', ' ').toUpperCase();
+        const burgerName = item.type.replace(/_/g, ' ').toUpperCase();
         const sizeName = item.size.charAt(0).toUpperCase() + item.size.slice(1);
-        const proteinName = item.protein.replace('_', ' ').toUpperCase();
+        const proteinName = item.protein.replace(/_/g, ' ').toUpperCase();
         
         orderMessage += `${index + 1}. ${burgerName} - ${sizeName} x${item.quantity}\n`;
         orderMessage += `   Protein: ${proteinName}\n`;
         
         if (item.toppings.length > 0) {
-            orderMessage += `   Toppings: ${item.toppings.map(t => t.replace('_', ' ').toUpperCase()).join(', ')}\n`;
+            orderMessage += `   Toppings: ${item.toppings.map(t => t.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())).join(', ')}\n`;
         }
         
         if (item.side !== 'none') {
