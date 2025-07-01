@@ -1,203 +1,400 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Burger Order System</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>BURGERS</h1>
-            <p>Order your favorite burgers online</p>
-        </div>
+// Global state
+let cart = [];
+let currentConfig = {
+    type: null,
+    size: null,
+    toppings: [],
+    protein: null,
+    side: null,
+    quantity: 1,
+    comment: ''
+};
 
-        <div class="main-content">
-            <!-- Order Configuration Section -->
-            <div class="order-section">
-                <h2 class="section-title">Build Your Burger</h2>
-                
-                <!-- Burger Type Selection -->
-                <div class="config-section">
-                    <div class="config-title">Choose Burger Type</div>
-                    <div class="burger-types">
-                        <div class="burger-type-card" onclick="selectBurgerType('best_classic')">
-                            <div class="burger-type-name">BEST Burger Classic</div>
-                            <div style="text-align: center; color: #6c757d;">Single R60 | Double R85 | Triple R110</div>
-                        </div>
-                        <div class="burger-type-card" onclick="selectBurgerType('best_topped')">
-                            <div class="burger-type-name">BEST Burger With Toppings</div>
-                            <div style="text-align: center; color: #6c757d;">Single R75 | Double R99 | Triple R125</div>
-                        </div>
-                        <div class="burger-type-card" onclick="selectBurgerType('makulu_classic')">
-                            <div class="burger-type-name">MAKULU Classic</div>
-                            <div style="text-align: center; color: #6c757d;">Max R85 | Ultra R135</div>
-                        </div>
-                        <div class="burger-type-card" onclick="selectBurgerType('makulu_topped')">
-                            <div class="burger-type-name">MAKULU With Toppings</div>
-                            <div style="text-align: center; color: #6c757d;">Max R99 | Ultra R149</div>
-                        </div>
+// Pricing data
+const prices = {
+    best_classic: { single: 60, double: 85, triple: 110 },
+    best_topped: { single: 75, double: 99, triple: 125 },
+    makulu_classic: { max: 85, ultra: 135 },
+    makulu_topped: { max: 99, ultra: 149 }
+};
+
+const sidesPricing = {
+    none: 0,
+    meal_45: 45,
+    meal_60: 60,
+    meal_80: 80,
+    meal_99: 99,
+    regular_chips: 20,
+    medium_chips: 30,
+    large_chips: 40,
+    onion_rings: 30,
+    coleslaw_regular: 20,
+    coleslaw_large: 35
+};
+
+const sideNames = {
+    none: "No Side",
+    meal_45: "Make it a Meal +R45",
+    meal_60: "Make it a Meal +R60", 
+    meal_80: "Make it a Meal +R80",
+    meal_99: "Make it a Meal +R99",
+    regular_chips: "Regular Chips",
+    medium_chips: "Medium Chips",
+    large_chips: "Large Chips",
+    onion_rings: "Onion Rings",
+    coleslaw_regular: "Regular Coleslaw",
+    coleslaw_large: "Large Coleslaw"
+};
+
+function selectBurgerType(type) {
+    // Clear previous selections
+    document.querySelectorAll('.burger-type-card').forEach(card => {
+        card.classList.remove('selected');
+    });
+    
+    // Select current type
+    event.target.closest('.burger-type-card').classList.add('selected');
+    currentConfig.type = type;
+    
+    // Show size options
+    showSizeOptions(type);
+    showNextSections();
+    updateAddToCartButton();
+}
+
+function showSizeOptions(type) {
+    const sizeSection = document.getElementById('size-section');
+    const sizeOptions = document.getElementById('size-options');
+    
+    sizeOptions.innerHTML = '';
+    const burgerPrices = prices[type];
+    
+    Object.entries(burgerPrices).forEach(([size, price]) => {
+        const button = document.createElement('div');
+        button.className = 'option-btn';
+        button.onclick = () => selectSize(size);
+        button.innerHTML = `${size.charAt(0).toUpperCase() + size.slice(1)}<br><small>R${price}</small>`;
+        sizeOptions.appendChild(button);
+    });
+    
+    sizeSection.style.display = 'block';
+}
+
+function selectSize(size) {
+    document.querySelectorAll('#size-options .option-btn').forEach(btn => {
+        btn.classList.remove('selected');
+    });
+    event.target.classList.add('selected');
+    currentConfig.size = size;
+    updateAddToCartButton();
+}
+
+function showNextSections() {
+    // Show toppings section only for topped burgers
+    const toppingsSection = document.getElementById('toppings-section');
+    if (currentConfig.type && currentConfig.type.includes('topped')) {
+        toppingsSection.style.display = 'block';
+    } else {
+        toppingsSection.style.display = 'none';
+        currentConfig.toppings = [];
+    }
+    
+    // Show other sections
+    document.getElementById('protein-section').style.display = 'block';
+    document.getElementById('side-section').style.display = 'block';
+    document.getElementById('quantity-section').style.display = 'block';
+    document.getElementById('comment-section').style.display = 'block';
+    
+    // Set defaults
+    if (!currentConfig.protein) {
+        selectProtein('pure_beef');
+    }
+    if (!currentConfig.side) {
+        selectSide('none');
+    }
+}
+
+function selectProtein(protein) {
+    document.querySelectorAll('#protein-section .option-btn').forEach(btn => {
+        btn.classList.remove('selected');
+    });
+    event.target.classList.add('selected');
+    currentConfig.protein = protein;
+    updateAddToCartButton();
+}
+
+function selectSide(side) {
+    document.querySelectorAll('#side-section .option-btn').forEach(btn => {
+        btn.classList.remove('selected');
+    });
+    event.target.classList.add('selected');
+    currentConfig.side = side;
+    updateAddToCartButton();
+}
+
+function changeQuantity(change) {
+    const input = document.getElementById('quantity-input');
+    let value = parseInt(input.value) + change;
+    if (value < 1) value = 1;
+    input.value = value;
+    currentConfig.quantity = value;
+    updateAddToCartButton();
+}
+
+function updateAddToCartButton() {
+    const button = document.getElementById('add-to-cart-btn');
+    const isComplete = currentConfig.type && currentConfig.size && currentConfig.protein && currentConfig.side !== null;
+    
+    button.disabled = !isComplete;
+    
+    if (isComplete) {
+        const basePrice = prices[currentConfig.type][currentConfig.size];
+        const sidePrice = sidesPricing[currentConfig.side];
+        const totalPrice = (basePrice + sidePrice) * currentConfig.quantity;
+        button.textContent = `Add to Cart - R${totalPrice}`;
+    } else {
+        button.textContent = 'Add to Cart';
+    }
+}
+
+function addToCart() {
+    // Get selected toppings
+    const toppings = [];
+    document.querySelectorAll('#toppings-section input[type="checkbox"]:checked').forEach(checkbox => {
+        toppings.push(checkbox.value);
+    });
+    
+    // Get comment
+    const comment = document.getElementById('comment-input').value.trim();
+    
+    // Create cart item
+    const cartItem = {
+        id: Date.now(),
+        type: currentConfig.type,
+        size: currentConfig.size,
+        toppings: toppings,
+        protein: currentConfig.protein,
+        side: currentConfig.side,
+        quantity: currentConfig.quantity,
+        comment: comment,
+        basePrice: prices[currentConfig.type][currentConfig.size],
+        sidePrice: sidesPricing[currentConfig.side],
+        totalPrice: (prices[currentConfig.type][currentConfig.size] + sidesPricing[currentConfig.side]) * currentConfig.quantity
+    };
+    
+    cart.push(cartItem);
+    updateCartDisplay();
+    resetForm();
+}
+
+function resetForm() {
+    // Reset selections
+    document.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+    document.getElementById('comment-input').value = '';
+    document.getElementById('quantity-input').value = 1;
+    
+    // Hide sections
+    ['size-section', 'toppings-section', 'protein-section', 'side-section', 'quantity-section', 'comment-section'].forEach(id => {
+        document.getElementById(id).style.display = 'none';
+    });
+    
+    // Reset config
+    currentConfig = {
+        type: null,
+        size: null,
+        toppings: [],
+        protein: null,
+        side: null,
+        quantity: 1,
+        comment: ''
+    };
+    
+    updateAddToCartButton();
+}
+
+function removeFromCart(itemId) {
+    cart = cart.filter(item => item.id !== itemId);
+    updateCartDisplay();
+}
+
+function updateCartDisplay() {
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    
+    if (cart.length === 0) {
+        cartItems.innerHTML = '<div class="empty-cart"><p>Your cart is empty</p><p>Start building your burger!</p></div>';
+        cartTotal.textContent = 'Total: R0';
+        checkoutBtn.disabled = true;
+        return;
+    }
+    
+    let html = '';
+    let total = 0;
+    
+    cart.forEach(item => {
+        const burgerName = item.type.replace('_', ' ').toUpperCase();
+        const sizeName = item.size.charAt(0).toUpperCase() + item.size.slice(1);
+        const proteinName = item.protein.replace('_', ' ').toUpperCase();
+        const sideName = sideNames[item.side];
+        
+        html += `
+            <div class="cart-item">
+                <div class="cart-item-header">
+                    <div class="cart-item-name-section">
+                        <button class="remove-item-btn" onclick="removeFromCart(${item.id})">×</button>
+                        <div class="cart-item-name">${burgerName} - ${sizeName}</div>
                     </div>
+                    <div class="cart-item-price">R${item.totalPrice}</div>
                 </div>
-
-                <!-- Size Selection -->
-                <div class="config-section" id="size-section" style="display: none;">
-                    <div class="config-title">Choose Size</div>
-                    <div class="size-options" id="size-options"></div>
+                <div class="cart-item-details">
+                    Protein: ${proteinName}<br>
+                    ${item.side !== 'none' ? `Side: ${sideName}<br>` : ''}
+                    Quantity: ${item.quantity}
+                    ${item.toppings.length > 0 ? `<br>Toppings: ${item.toppings.map(t => t.replace('_', ' ')).join(', ')}` : ''}
                 </div>
-
-                <!-- Toppings Selection -->
-                <div class="config-section" id="toppings-section" style="display: none;">
-                    <div class="config-title">Select Toppings</div>
-                    <div class="toppings-grid">
-                        <label class="topping-option">
-                            <input type="checkbox" value="extra_cheese">
-                            Extra Cheese
-                        </label>
-                        <label class="topping-option">
-                            <input type="checkbox" value="bacon_cheese">
-                            Bacon & Cheese
-                        </label>
-                        <label class="topping-option">
-                            <input type="checkbox" value="jalapeno_cheese">
-                            Jalapeño Cheese
-                        </label>
-                        <label class="topping-option">
-                            <input type="checkbox" value="pine_cheese">
-                            Pine & Cheese
-                        </label>
-                        <label class="topping-option">
-                            <input type="checkbox" value="bacon_guac">
-                            Bacon & Guac
-                        </label>
-                        <label class="topping-option">
-                            <input type="checkbox" value="bbq_bacon">
-                            BBQ Bacon
-                        </label>
-                        <label class="topping-option">
-                            <input type="checkbox" value="old_school">
-                            Old School
-                        </label>
-                        <label class="topping-option">
-                            <input type="checkbox" value="bacon_egg">
-                            Bacon & Egg
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Protein Selection -->
-                <div class="config-section" id="protein-section" style="display: none;">
-                    <div class="config-title">Choose Protein</div>
-                    <div class="protein-options">
-                        <div class="option-btn" onclick="selectProtein('pure_beef')">100% Pure Beef</div>
-                        <div class="option-btn" onclick="selectProtein('fried_chicken')">Fried Chicken</div>
-                        <div class="option-btn" onclick="selectProtein('grilled_chicken')">Grilled Chicken</div>
-                        <div class="option-btn" onclick="selectProtein('portuguese_chicken')">Portuguese Chicken</div>
-                        <div class="option-btn" onclick="selectProtein('vegetarian')">Vegetarian</div>
-                    </div>
-                </div>
-
-                <!-- Side Selection -->
-                <div class="config-section" id="side-section" style="display: none;">
-                    <div class="config-title">Choose Side (Optional)</div>
-                    <div class="side-options">
-                        <div class="option-btn" onclick="selectSide('none')">No Side</div>
-                        <div class="option-btn" onclick="selectSide('regular_fries')">Regular Fries<br><small>+R20</small></div>
-                        <div class="option-btn" onclick="selectSide('medium_fries')">Medium Fries<br><small>+R30</small></div>
-                        <div class="option-btn" onclick="selectSide('large_fries')">Large Fries<br><small>+R40</small></div>
-                        <div class="option-btn" onclick="selectSide('onion_strings')">Onion Strings<br><small>+R40</small></div>
-                        <div class="option-btn" onclick="selectSide('chips_onion_45')">Chips & Onion Strings<br><small>+R45</small></div>
-                        <div class="option-btn" onclick="selectSide('chips_strings_soda_60')">Chips & Strings + Soda<br><small>+R60</small></div>
-                        <div class="option-btn" onclick="selectSide('chips_strings_milkshake_60')">Chips & Strings + Milkshake<br><small>+R60</small></div>
-                        <div class="option-btn" onclick="selectSide('chips_strings_gourmet_shake_99')">Chips & Strings + Gourmet Shake<br><small>+R99</small></div>
-                    </div>
-                </div>
-
-                <!-- Quantity Selection -->
-                <div class="config-section" id="quantity-section" style="display: none;">
-                    <div class="config-title">Quantity</div>
-                    <div class="quantity-section">
-                        <span>Quantity:</span>
-                        <div class="quantity-controls">
-                            <button class="quantity-btn" onclick="changeQuantity(-1)">-</button>
-                            <input type="number" id="quantity-input" class="quantity-input" value="1" min="1">
-                            <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Comment Section -->
-                <div class="config-section" id="comment-section" style="display: none;">
-                    <div class="config-title">Special Instructions (Optional)</div>
-                    <div class="comment-section">
-                        <textarea id="comment-input" class="comment-input" placeholder="e.g., no sauce, no garnish, extra spicy..."></textarea>
-                    </div>
-                </div>
-
-                <!-- Add to Cart Button -->
-                <button id="add-to-cart-btn" class="add-to-cart-btn" onclick="addToCart()" disabled>
-                    Add to Cart
-                </button>
+                ${item.comment ? `<div class="cart-item-comment">"${item.comment}"</div>` : ''}
             </div>
+        `;
+        total += item.totalPrice;
+    });
+    
+    cartItems.innerHTML = html;
+    cartTotal.textContent = `Total: R${total}`;
+    checkoutBtn.disabled = false;
+}
 
-            <!-- Cart Section -->
-            <div class="cart-section">
-                <h2 class="section-title">Your Order</h2>
-                
-                <div id="cart-items">
-                    <div class="empty-cart">
-                        <p>Your cart is empty</p>
-                        <p>Start building your burger!</p>
-                    </div>
-                </div>
+function generateOrder() {
+    if (cart.length === 0) {
+        alert('Please add items to your cart before generating an order!');
+        return;
+    }
+    
+    // Show delivery options section instead of immediately generating WhatsApp message
+    document.getElementById('delivery-section').style.display = 'block';
+    document.getElementById('whatsapp-section').style.display = 'none';
+    
+    // Scroll to delivery section
+    document.getElementById('delivery-section').scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'center' 
+    });
+}
 
-                <div class="cart-total" id="cart-total">Total: R0</div>
+function toggleDeliveryFields() {
+    const deliveryMethod = document.querySelector('input[name="delivery_method"]:checked').value;
+    const addressSection = document.getElementById('delivery-address-section');
+    
+    if (deliveryMethod === 'delivery') {
+        addressSection.style.display = 'block';
+    } else {
+        addressSection.style.display = 'none';
+        // Clear address fields when collection is selected
+        document.getElementById('delivery-address').value = '';
+        document.getElementById('delivery-notes').value = '';
+    }
+}
 
-                <button id="checkout-btn" class="checkout-btn" onclick="generateOrder()" disabled>
-                    Generate WhatsApp Order
-                </button>
+function confirmOrder() {
+    const deliveryMethod = document.querySelector('input[name="delivery_method"]:checked').value;
+    
+    // If delivery is selected, validate address
+    if (deliveryMethod === 'delivery') {
+        const address = document.getElementById('delivery-address').value.trim();
+        if (!address) {
+            alert('Please enter a delivery address.');
+            document.getElementById('delivery-address').focus();
+            return;
+        }
+    }
+    
+    // Generate the final WhatsApp message
+    createWhatsAppMessage();
+    
+    // Hide delivery section and show WhatsApp section
+    document.getElementById('delivery-section').style.display = 'none';
+    document.getElementById('whatsapp-section').style.display = 'block';
+    
+    // Scroll to WhatsApp section
+    document.getElementById('whatsapp-section').scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'center' 
+    });
+}
 
-                <!-- Delivery Options Section -->
-                <div class="delivery-section" id="delivery-section">
-                    <h3>Delivery Options</h3>
-                    
-                    <div class="delivery-options">
-                        <label class="delivery-option">
-                            <input type="radio" name="delivery_method" value="collection" checked onchange="toggleDeliveryFields()">
-                            <span class="delivery-label">Collection</span>
-                            <span class="delivery-description">Pick up from store</span>
-                        </label>
-                        
-                        <label class="delivery-option">
-                            <input type="radio" name="delivery_method" value="delivery" onchange="toggleDeliveryFields()">
-                            <span class="delivery-label">Delivery</span>
-                            <span class="delivery-description">R30 delivery fee</span>
-                        </label>
-                    </div>
+function createWhatsAppMessage() {
+    let orderMessage = "🍔 NEW BURGER ORDER 🍔\n\n";
+    let total = 0;
+    
+    cart.forEach((item, index) => {
+        const burgerName = item.type.replace('_', ' ').toUpperCase();
+        const sizeName = item.size.charAt(0).toUpperCase() + item.size.slice(1);
+        const proteinName = item.protein.replace('_', ' ').toUpperCase();
+        
+        orderMessage += `${index + 1}. ${burgerName} - ${sizeName} x${item.quantity}\n`;
+        orderMessage += `   Protein: ${proteinName}\n`;
+        
+        if (item.toppings.length > 0) {
+            orderMessage += `   Toppings: ${item.toppings.map(t => t.replace('_', ' ').toUpperCase()).join(', ')}\n`;
+        }
+        
+        if (item.side !== 'none') {
+            orderMessage += `   Side: ${sideNames[item.side]}\n`;
+        }
+        
+        if (item.comment) {
+            orderMessage += `   Special Instructions: ${item.comment}\n`;
+        }
+        
+        orderMessage += `   Subtotal: R${item.totalPrice}\n\n`;
+        total += item.totalPrice;
+    });
+    
+    orderMessage += `SUBTOTAL: R${total}\n`;
+    
+    // Add delivery information
+    const deliveryMethod = document.querySelector('input[name="delivery_method"]:checked').value;
+    
+    if (deliveryMethod === 'delivery') {
+        const address = document.getElementById('delivery-address').value.trim();
+        const notes = document.getElementById('delivery-notes').value.trim();
+        
+        orderMessage += "DELIVERY: R30\n";
+        orderMessage += `GRAND TOTAL: R${total + 30}\n\n`;
+        orderMessage += "📍 DELIVERY ADDRESS:\n";
+        orderMessage += `${address}\n`;
+        
+        if (notes) {
+            orderMessage += `\n📝 DELIVERY NOTES:\n${notes}\n`;
+        }
+    } else {
+        orderMessage += "COLLECTION: R0\n";
+        orderMessage += `GRAND TOTAL: R${total}\n\n`;
+        orderMessage += "🏪 COLLECTION: Pick up from store\n";
+    }
+    
+    // Show WhatsApp section
+    document.getElementById('order-message').textContent = orderMessage;
+    
+    // Create WhatsApp link - REPLACE WITH YOUR ACTUAL SHOP NUMBER
+    const phoneNumber = '27829434327'; // Replace this with your shop's WhatsApp number
+    const whatsappUrl = 'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(orderMessage);
+    document.getElementById('whatsapp-link').href = whatsappUrl;
+}
 
-                    <div class="delivery-address-section" id="delivery-address-section" style="display: none;">
-                        <h4>Delivery Address</h4>
-                        <div class="address-form">
-                            <input type="text" id="delivery-address" class="address-input" placeholder="Enter your full delivery address..." required>
-                            <textarea id="delivery-notes" class="address-input" placeholder="Delivery notes (optional): e.g., building name, gate code, directions..."></textarea>
-                        </div>
-                    </div>
-
-                    <button class="confirm-order-btn" onclick="confirmOrder()">
-                        Confirm Order & Generate WhatsApp Message
-                    </button>
-                </div>
-
-                <div class="whatsapp-section" id="whatsapp-section">
-                    <h3>Your Order Message</h3>
-                    <div class="whatsapp-message" id="order-message"></div>
-                    <a href="#" class="whatsapp-button" id="whatsapp-link" target="_blank">Send via WhatsApp</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
-</body>
-</html>
+// Event listeners
+document.addEventListener('DOMContentLoaded', function() {
+    // Update quantity when input changes
+    document.getElementById('quantity-input').addEventListener('input', function() {
+        currentConfig.quantity = parseInt(this.value) || 1;
+        updateAddToCartButton();
+    });
+    
+    // Update config when toppings change
+    document.addEventListener('change', function(e) {
+        if (e.target.type === 'checkbox') {
+            updateAddToCartButton();
+        }
+    });
+});
