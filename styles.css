@@ -505,9 +505,136 @@ body {
     padding: 40px 20px;
 }
 
+.sides-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.meal-deals h4, .individual-sides h4 {
+    color: #DC143C;
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #FFD700;
+    padding-bottom: 5px;
+}
+
+.meal-option {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #DC143C;
+    font-weight: bold;
+}
+
+.meal-option:hover {
+    background: linear-gradient(135deg, #FFA500, #FF8C00);
+    color: white;
+}
+
+.meal-option.selected {
+    background: linear-gradient(135deg, #DC143C, #B22222);
+    color: white;
+}
+
+.toppings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.topping-option {
+    display: flex;
+    align-items: center;
+    font-size: 0.95em;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.topping-option:hover {
+    background: #e9ecef;
+    border-color: #FFD700;
+}
+
+.topping-option input[type="checkbox"] {
+    margin-right: 10px;
+    transform: scale(1.2);
+    accent-color: #DC143C;
+}
+
+.topping-option input[type="checkbox"]:checked + span {
+    color: #DC143C;
+    font-weight: bold;
+}
+
+.add-to-cart-btn {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+    border: none;
+    padding: 18px 30px;
+    border-radius: 25px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.add-to-cart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+}
+
+.add-to-cart-btn:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.checkout-btn {
+    background: linear-gradient(45deg, #DC143C, #B22222);
+    color: white;
+    border: none;
+    padding: 18px 30px;
+    border-radius: 25px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.checkout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(220, 20, 60, 0.4);
+}
+
+.checkout-btn:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Mobile Responsiveness */
 @media (max-width: 1024px) {
     .main-content {
         grid-template-columns: 1fr;
+        padding: 15px;
+    }
+    
+    .cart-section {
+        order: -1;
+        margin-bottom: 20px;
     }
     
     .header h1 {
@@ -516,15 +643,65 @@ body {
 }
 
 @media (max-width: 768px) {
+    body {
+        padding: 5px;
+    }
+    
     .burger-types {
         grid-template-columns: 1fr;
     }
     
+    .size-options, .protein-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .sides-container {
+        gap: 20px;
+    }
+    
+    .side-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .toppings-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .header {
+        padding: 15px;
+    }
+    
+    .header h1 {
+        font-size: 1.8em;
+        letter-spacing: 1px;
+    }
+    
+    .config-section {
+        margin: 15px 0;
+        padding: 15px;
+    }
+    
+    .burger-type-card {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
     .size-options, .protein-options, .side-options {
         grid-template-columns: 1fr;
     }
     
-    .cart-item {
-        padding: 15px 45px 15px 15px; /* More padding on mobile for remove button */
+    .burger-image img {
+        width: 100px;
+        height: 65px;
+    }
+    
+    .burger-type-name {
+        font-size: 1.1em;
+    }
+    
+    .option-btn {
+        padding: 15px;
+        font-size: 0.95em;
     }
 }
