@@ -236,7 +236,7 @@ body {
 .cart-item {
     background: white;
     border-radius: 8px;
-    padding: 15px;
+    padding: 15px 40px 15px 15px; /* Added right padding for the remove button */
     margin-bottom: 15px;
     border: 1px solid #ddd;
     position: relative;
@@ -247,22 +247,27 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 10px;
+    margin-right: 10px; /* Extra margin to ensure space for remove button */
 }
 
 .cart-item-name {
     font-weight: bold;
     color: #2c3e50;
+    flex: 1;
+    margin-right: 10px;
 }
 
 .cart-item-price {
     color: #ff4757;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 .cart-item-details {
     font-size: 0.9em;
     color: #6c757d;
     margin-bottom: 10px;
+    margin-right: 10px; /* Ensure details don't overlap with remove button */
 }
 
 .cart-item-comment {
@@ -270,23 +275,32 @@ body {
     color: #28a745;
     font-size: 0.9em;
     margin-top: 5px;
+    margin-right: 10px; /* Ensure comment doesn't overlap with remove button */
 }
 
 .remove-item-btn {
     background: #dc3545;
     color: white;
     border: none;
-    padding: 5px 10px;
-    border-radius: 15px;
-    font-size: 0.8em;
+    padding: 8px 12px;
+    border-radius: 50%;
+    font-size: 1em;
     cursor: pointer;
     position: absolute;
     top: 10px;
     right: 10px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: all 0.3s ease;
 }
 
 .remove-item-btn:hover {
     background: #c82333;
+    transform: scale(1.1);
 }
 
 .cart-total {
@@ -509,5 +523,9 @@ body {
     
     .size-options, .protein-options, .side-options {
         grid-template-columns: 1fr;
+    }
+    
+    .cart-item {
+        padding: 15px 45px 15px 15px; /* More padding on mobile for remove button */
     }
 }
