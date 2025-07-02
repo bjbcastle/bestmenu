@@ -6,50 +6,6 @@ A modern, responsive web application for ordering burgers online with WhatsApp i
 
 This is a complete burger ordering system that allows customers to build custom burgers, select sides and drinks, and generate WhatsApp orders for easy processing. The system features a step-by-step ordering process with visual progress tracking and mobile-optimized design.
 
-## Features
-
-### 🍔 Burger Options
-- **BEST Burgers**: Classic and Topped variations
-  - Single (R60/R75), Double (R85/R99), Triple (R110/R125)
-- **MAKULU Burgers**: Premium jumbo burgers
-  - Max (R85/R99), Ultra (R135/R149)
-
-### 🥩 Protein Choices
-- 100% Pure Beef (pre-selected)
-- Fried Chicken
-- Grilled Chicken
-- Portuguese Chicken
-- Vegetarian
-
-### 🧀 Toppings (for "Topped" burgers)
-- Extra Cheese
-- Jalapeño & Cheese
-- Bacon & Cheese
-- Pineapple & Cheese
-- BBQ Bacon
-- Bacon & Guacamole
-- Old School
-- Bacon & Egg
-
-### 🍟 Side Options
-**Meal Deals:**
-- Basic Meal: Chips & Onion Strings (+R45)
-- Meal + Soda: Includes soft drink (+R60)
-- Meal + Milkshake: Includes milkshake (+R80)
-- Meal + Gourmet: Includes gourmet shake (+R99)
-
-**Individual Sides:**
-- Regular/Medium/Large Chips (R20/R30/R40)
-- Onion Rings (R30)
-- Regular/Large Coleslaw (R20/R35)
-
-**Additional Sides:** Available with meal deals for extra customization
-
-### 🥤 Drink Options
-- **Sodas**: Coke, Coke Zero, Fanta, Sprite, Cream Soda, Water
-- **Milkshakes**: Chocolate, Strawberry, Vanilla, Lime, Bubblegum, Cookies & Cream, Salted Caramel
-- **Gourmet Shakes**: Bar-One, Oreo, Milo, Peanut Butter, Fudge, Coffee
-
 ## User Interface Features
 
 ### Progressive Ordering System
@@ -193,7 +149,7 @@ This is a complete burger ordering system that allows customers to build custom 
 
 ## License
 
-This project is designed for Best Burger restaurant operations. Customize as needed for your business requirements.
+This project is designed for Best Burger restaurant operations. Customise as needed for your business requirements.
 
 ---
 
