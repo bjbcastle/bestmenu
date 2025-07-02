@@ -3,17 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Burger Order System</title>
+    <meta name="description" content="Order delicious burgers online - BEST and MAKULU burgers with custom toppings and sides">
+    <meta name="keywords" content="burger, order online, food delivery, BEST burger, MAKULU burger">
+    <title>Burger Order System - Order Your Favorite Burgers Online</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
+        <!-- Vertical Progress Bar -->
+        <div class="vertical-progress-container" id="vertical-progress">
+            <div class="vertical-progress-fill" id="vertical-progress-fill"></div>
+            <div class="vertical-progress-text" id="vertical-progress-text">Add to Cart</div>
+        </div>
+
+        <!-- Bottom Add to Cart Button -->
+        <button class="bottom-add-to-cart" id="bottom-add-to-cart" onclick="handleAddToCart()">
+            Add to Cart
+        </button>
+
         <div class="header">
-            <div class="logo-space">
-                <div class="logo-placeholder">YOUR LOGO<br>HERE</div>
-            </div>
-            <h1>BURGERS</h1>
+            <h1>Best Burger</h1>
             <p>Order your favorite burgers online</p>
+        </div>
+
+        <!-- Progress Bar (Hidden - replaced by vertical) -->
+        <div class="progress-container">
+            <div class="progress-title">Complete Your Order</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-steps">
+                <div class="progress-step">
+                    <div class="step-circle" id="step-1">1</div>
+                    <span>Burger</span>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle" id="step-2">2</div>
+                    <span>Size</span>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle" id="step-3">3</div>
+                    <span>Toppings</span>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle" id="step-4">4</div>
+                    <span>Protein</span>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle" id="step-5">5</div>
+                    <span>Sides</span>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle" id="step-6">6</div>
+                    <span>Quantity</span>
+                </div>
+            </div>
         </div>
 
         <div class="main-content">
@@ -22,26 +66,29 @@
                 <h2 class="section-title">Build Your Burger</h2>
                 
                 <!-- Burger Type Selection -->
-                <div class="config-section">
-                    <div class="config-title">Choose Your Burger</div>
+                <div class="config-section active" id="burger-section">
+                    <div class="config-title">
+                        <span class="step-number">1</span>
+                        Choose Your Burger
+                    </div>
                     <div class="burger-types">
-                        <div class="burger-type-card" onclick="selectBurgerType('best_classic')">
+                        <div class="burger-type-card" onclick="selectBurgerType('best_classic', this)">
                             <div class="burger-image">
                                 <img src="https://via.placeholder.com/120x80/FFD700/FFFFFF?text=BEST+Classic" alt="Best Classic Burger">
                             </div>
-                            <div class="burger-type-name">BEST Burger Classic</div>
+                            <div class="burger-type-name">Classic Best Burger</div>
                             <div class="burger-description">Our signature classic burger</div>
                             <div class="burger-pricing">Single R60 | Double R85 | Triple R110</div>
                         </div>
-                        <div class="burger-type-card" onclick="selectBurgerType('best_topped')">
+                        <div class="burger-type-card" onclick="selectBurgerType('best_topped', this)">
                             <div class="burger-image">
                                 <img src="https://via.placeholder.com/120x80/FFD700/FFFFFF?text=BEST+Topped" alt="Best Topped Burger">
                             </div>
-                            <div class="burger-type-name">BEST Burger With Toppings</div>
+                            <div class="burger-type-name">Best Burger With Toppings</div>
                             <div class="burger-description">Our classic with your favorite toppings</div>
                             <div class="burger-pricing">Single R75 | Double R99 | Triple R125</div>
                         </div>
-                        <div class="burger-type-card" onclick="selectBurgerType('makulu_classic')">
+                        <div class="burger-type-card" onclick="selectBurgerType('makulu_classic', this)">
                             <div class="burger-image">
                                 <img src="https://via.placeholder.com/120x80/DC143C/FFFFFF?text=MAKULU+Classic" alt="Makulu Classic Burger">
                             </div>
@@ -49,7 +96,7 @@
                             <div class="burger-description">Our premium jumbo burger</div>
                             <div class="burger-pricing">Max R85 | Ultra R135</div>
                         </div>
-                        <div class="burger-type-card" onclick="selectBurgerType('makulu_topped')">
+                        <div class="burger-type-card" onclick="selectBurgerType('makulu_topped', this)">
                             <div class="burger-image">
                                 <img src="https://via.placeholder.com/120x80/DC143C/FFFFFF?text=MAKULU+Topped" alt="Makulu Topped Burger">
                             </div>
@@ -62,13 +109,19 @@
 
                 <!-- Size Selection -->
                 <div class="config-section" id="size-section" style="display: none;">
-                    <div class="config-title">Choose Size</div>
+                    <div class="config-title">
+                        <span class="step-number">2</span>
+                        Choose Size
+                    </div>
                     <div class="size-options" id="size-options"></div>
                 </div>
 
                 <!-- Toppings Selection -->
                 <div class="config-section" id="toppings-section" style="display: none;">
-                    <div class="config-title">Select Your Toppings</div>
+                    <div class="config-title">
+                        <span class="step-number">3</span>
+                        Select Your Toppings
+                    </div>
                     <div class="toppings-grid">
                         <label class="topping-option">
                             <input type="checkbox" value="extra_cheese">
@@ -107,39 +160,121 @@
 
                 <!-- Protein Selection -->
                 <div class="config-section" id="protein-section" style="display: none;">
-                    <div class="config-title">Choose Protein</div>
+                    <div class="config-title">
+                        <span class="step-number">4</span>
+                        Choose Protein
+                    </div>
                     <div class="protein-options">
-                        <div class="option-btn" onclick="selectProtein('pure_beef')">100% Pure Beef</div>
-                        <div class="option-btn" onclick="selectProtein('fried_chicken')">Fried Chicken</div>
-                        <div class="option-btn" onclick="selectProtein('grilled_chicken')">Grilled Chicken</div>
-                        <div class="option-btn" onclick="selectProtein('portuguese_chicken')">Portuguese Chicken</div>
-                        <div class="option-btn" onclick="selectProtein('vegetarian')">Vegetarian</div>
+                        <div class="option-btn" onclick="selectProtein('pure_beef', this)">100% Pure Beef</div>
+                        <div class="option-btn" onclick="selectProtein('fried_chicken', this)">Fried Chicken</div>
+                        <div class="option-btn" onclick="selectProtein('grilled_chicken', this)">Grilled Chicken</div>
+                        <div class="option-btn" onclick="selectProtein('portuguese_chicken', this)">Portuguese Chicken</div>
+                        <div class="option-btn" onclick="selectProtein('vegetarian', this)">Vegetarian</div>
                     </div>
                 </div>
 
                 <!-- Side Selection -->
                 <div class="config-section" id="side-section" style="display: none;">
-                    <div class="config-title">Choose Your Side</div>
+                    <div class="config-title">
+                        <span class="step-number">5</span>
+                        Choose Your Side
+                    </div>
                     <div class="sides-container">
-                        <div class="meal-deals">
+                        <div class="meal-deals" id="meal-deals">
                             <h4>🍟 Make It A Meal</h4>
                             <div class="side-options">
-                                <div class="option-btn meal-option" onclick="selectSide('meal_45')">Meal Deal<br><small>+R45</small></div>
-                                <div class="option-btn meal-option" onclick="selectSide('meal_60')">Meal Deal<br><small>+R60</small></div>
-                                <div class="option-btn meal-option" onclick="selectSide('meal_80')">Meal Deal<br><small>+R80</small></div>
-                                <div class="option-btn meal-option" onclick="selectSide('meal_99')">Meal Deal<br><small>+R99</small></div>
+                                <div class="side-option-btn meal-option" onclick="selectSide('meal_45', this)">
+                                    <div class="meal-name">Basic Meal</div>
+                                    <div class="meal-description">Chips & Onion Strings</div>
+                                    <div class="meal-price">+R45</div>
+                                </div>
+                                <div class="side-option-btn meal-option" onclick="selectSide('meal_60', this)">
+                                    <div class="meal-name">Meal + Soda</div>
+                                    <div class="meal-description">Chips, Onion Strings + Soft Drink</div>
+                                    <div class="meal-price">+R60</div>
+                                </div>
+                                <div class="side-option-btn meal-option" onclick="selectSide('meal_80', this)">
+                                    <div class="meal-name">Meal + Milkshake</div>
+                                    <div class="meal-description">Chips, Onion Strings + Milkshake</div>
+                                    <div class="meal-price">+R80</div>
+                                </div>
+                                <div class="side-option-btn meal-option" onclick="selectSide('meal_99', this)">
+                                    <div class="meal-name">Meal + Gourmet</div>
+                                    <div class="meal-description">Chips, Onion Strings + Gourmet Shake</div>
+                                    <div class="meal-price">+R99</div>
+                                </div>
                             </div>
                         </div>
-                        <div class="individual-sides">
+                        
+                        <!-- Drink Selection -->
+                        <div class="config-section drink-selection-section" id="drink-selection" style="display: none;">
+                            <div class="config-title" id="drink-title">Choose Your Drink</div>
+                            <div class="drink-options" id="drink-options"></div>
+                        </div>
+
+                        <!-- Additional Sides Section (for meal deals) -->
+                        <div class="config-section additional-sides-section" id="additional-sides-section" style="display: none;">
+                            <div class="config-title">🥗 Add Extra Sides (Optional)</div>
+                            <div class="additional-sides-note">Add individual sides to complement your meal</div>
+                            <div class="additional-sides-grid">
+                                <label class="additional-side-option">
+                                    <input type="checkbox" value="regular_chips" class="additional-side-checkbox">
+                                    <span>Regular Chips (+R20)</span>
+                                </label>
+                                <label class="additional-side-option">
+                                    <input type="checkbox" value="medium_chips" class="additional-side-checkbox">
+                                    <span>Medium Chips (+R30)</span>
+                                </label>
+                                <label class="additional-side-option">
+                                    <input type="checkbox" value="large_chips" class="additional-side-checkbox">
+                                    <span>Large Chips (+R40)</span>
+                                </label>
+                                <label class="additional-side-option">
+                                    <input type="checkbox" value="onion_rings" class="additional-side-checkbox">
+                                    <span>Onion Rings (+R30)</span>
+                                </label>
+                                <label class="additional-side-option">
+                                    <input type="checkbox" value="coleslaw_regular" class="additional-side-checkbox">
+                                    <span>Regular Coleslaw (+R20)</span>
+                                </label>
+                                <label class="additional-side-option">
+                                    <input type="checkbox" value="coleslaw_large" class="additional-side-checkbox">
+                                    <span>Large Coleslaw (+R35)</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="individual-sides" id="individual-sides">
                             <h4>🥔 Individual Sides</h4>
                             <div class="side-options">
-                                <div class="option-btn" onclick="selectSide('none')">No Side</div>
-                                <div class="option-btn" onclick="selectSide('regular_chips')">Regular Chips<br><small>+R20</small></div>
-                                <div class="option-btn" onclick="selectSide('medium_chips')">Medium Chips<br><small>+R30</small></div>
-                                <div class="option-btn" onclick="selectSide('large_chips')">Large Chips<br><small>+R40</small></div>
-                                <div class="option-btn" onclick="selectSide('onion_rings')">Onion Rings<br><small>+R30</small></div>
-                                <div class="option-btn" onclick="selectSide('coleslaw_regular')">Regular Coleslaw<br><small>+R20</small></div>
-                                <div class="option-btn" onclick="selectSide('coleslaw_large')">Large Coleslaw<br><small>+R35</small></div>
+                                <div class="side-option-btn individual-option" onclick="selectSide('none', this)">
+                                    <div class="meal-name">No Side</div>
+                                    <div class="meal-price">R0</div>
+                                </div>
+                                <div class="side-option-btn individual-option" onclick="selectSide('regular_chips', this)">
+                                    <div class="meal-name">Regular Chips</div>
+                                    <div class="meal-price">+R20</div>
+                                </div>
+                                <div class="side-option-btn individual-option" onclick="selectSide('medium_chips', this)">
+                                    <div class="meal-name">Medium Chips</div>
+                                    <div class="meal-price">+R30</div>
+                                </div>
+                                <div class="side-option-btn individual-option" onclick="selectSide('large_chips', this)">
+                                    <div class="meal-name">Large Chips</div>
+                                    <div class="meal-price">+R40</div>
+                                </div>
+                                <div class="side-option-btn individual-option" onclick="selectSide('onion_rings', this)">
+                                    <div class="meal-name">Onion Rings</div>
+                                    <div class="meal-price">+R30</div>
+                                </div>
+                                <div class="side-option-btn individual-option" onclick="selectSide('coleslaw_regular', this)">
+                                    <div class="meal-name">Regular Coleslaw</div>
+                                    <div class="meal-price">+R20</div>
+                                </div>
+                                <div class="side-option-btn individual-option" onclick="selectSide('coleslaw_large', this)">
+                                    <div class="meal-name">Large Coleslaw</div>
+                                    <div class="meal-price">+R35</div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -147,28 +282,34 @@
 
                 <!-- Quantity Selection -->
                 <div class="config-section" id="quantity-section" style="display: none;">
-                    <div class="config-title">Quantity</div>
+                    <div class="config-title">
+                        <span class="step-number">6</span>
+                        Quantity
+                    </div>
                     <div class="quantity-section">
-                        <span>Quantity:</span>
+                        <label for="quantity-input">Quantity:</label>
                         <div class="quantity-controls">
-                            <button class="quantity-btn" onclick="changeQuantity(-1)">-</button>
-                            <input type="number" id="quantity-input" class="quantity-input" value="1" min="1">
-                            <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
+                            <button class="quantity-btn" onclick="changeQuantity(-1)" aria-label="Decrease quantity">-</button>
+                            <input type="number" id="quantity-input" class="quantity-input" value="1" min="1" aria-label="Quantity">
+                            <button class="quantity-btn" onclick="changeQuantity(1)" aria-label="Increase quantity">+</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Comment Section -->
                 <div class="config-section" id="comment-section" style="display: none;">
-                    <div class="config-title">Special Instructions (Optional)</div>
+                    <div class="config-title">
+                        <span class="step-number">💬</span>
+                        Special Instructions (Optional)
+                    </div>
                     <div class="comment-section">
                         <textarea id="comment-input" class="comment-input" placeholder="e.g., no sauce, no garnish, extra spicy..."></textarea>
                     </div>
                 </div>
 
-                <!-- Add to Cart Button -->
-                <button id="add-to-cart-btn" class="add-to-cart-btn" onclick="addToCart()" disabled>
-                    Add to Cart
+                <!-- Add to Cart Button (Hidden - replaced by vertical progress) -->
+                <button id="add-to-cart-btn" class="add-to-cart-btn" onclick="addToCart()" disabled style="display: none;">
+                    Complete your selection
                 </button>
             </div>
 
