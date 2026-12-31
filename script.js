@@ -215,4 +215,7 @@ $('more').addEventListener('click', () => stepQuantity(1));
 $('quantity').addEventListener('input', drawItemPrice);
 $('quantity').addEventListener('change', () => stepQuantity(0));
 $('send').addEventListener('click', checkBeforeSend);
+// The bar is a shortcut to the order, so hide it once the order is on screen.
+new IntersectionObserver(([entry]) => $('cart-bar').classList.toggle('away', entry.isIntersecting),
+    { rootMargin: '0px 0px -90px 0px' }).observe($('cart'));
 loadShop();

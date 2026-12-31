@@ -125,6 +125,8 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--page); p
 .whatsapp { background: #0b7a5c; }
 .cart-bar { position: fixed; left: 16px; right: 16px; bottom: 16px; width: auto; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); }
 
+.cart-bar.away { visibility: hidden; }
+
 .round {
     flex: none;
     width: 44px;
