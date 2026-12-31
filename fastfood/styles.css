@@ -725,87 +725,6 @@ body {
     padding: 40px 20px;
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 1024px) {
-    .main-content {
-        grid-template-columns: 1fr;
-        padding: 15px;
-    }
-    
-    .cart-section {
-        order: -1;
-        margin-bottom: 20px;
-        position: static;
-    }
-}
-
-@media (max-width: 768px) {
-    body {
-        padding: 5px;
-    }
-    
-    .header h1 {
-        font-size: 2em;
-    }
-    
-    .burger-types {
-        grid-template-columns: 1fr;
-    }
-    
-    .size-options, .protein-options {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    
-    .side-options {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    
-    .toppings-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .additional-sides-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .progress-steps {
-        font-size: 0.7em;
-    }
-    
-    .step-circle {
-        width: 16px;
-        height: 16px;
-        font-size: 0.6em;
-    }
-
-    .delivery-options {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 480px) {
-    .size-options, .protein-options, .side-options {
-        grid-template-columns: 1fr;
-    }
-    
-    .burger-image img {
-        width: 100px;
-        height: 65px;
-    }
-    
-    .header h1 {
-        font-size: 1.8em;
-        letter-spacing: 1px;
-    }
-    
-    .progress-steps {
-        flex-direction: column;
-        gap: 5px;
-        text-align: center;
-    }
-} 2px solid #e9ecef;
-}
-
 .section-title {
     font-size: 1.8em;
     color: #ff4757;
@@ -1050,4 +969,148 @@ body {
     background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.1));
     padding: 15px;
     border-radius: 10px;
-    border:
+    border: 2px solid #e9ecef;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+    
+    .cart-section {
+        order: -1;
+        margin-bottom: 20px;
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 5px;
+    }
+    
+    .header h1 {
+        font-size: 2em;
+    }
+    
+    .burger-types {
+        grid-template-columns: 1fr;
+    }
+    
+    .size-options, .protein-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .side-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .toppings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .additional-sides-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .progress-steps {
+        font-size: 0.7em;
+    }
+    
+    .step-circle {
+        width: 16px;
+        height: 16px;
+        font-size: 0.6em;
+    }
+
+    .delivery-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .size-options, .protein-options, .side-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .burger-image img {
+        width: 100px;
+        height: 65px;
+    }
+    
+    .header h1 {
+        font-size: 1.8em;
+        letter-spacing: 1px;
+    }
+    
+    .progress-steps {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+    }
+}
+
+/* Shared pieces used by the step-by-step page */
+[hidden] { display: none !important; }
+button, input, textarea { font-family: inherit; }
+button { color: inherit; }
+:focus-visible { outline: 3px solid #007bff; outline-offset: 2px; }
+
+.notice {
+    background: #fff6d6;
+    padding: 10px 16px;
+    text-align: center;
+}
+
+.burger-type-card, .option-btn, .side-option-btn { width: 100%; font-size: 1em; }
+.burger-image { font-size: 3em; line-height: 1.2; }
+.burger-type-name, .burger-description, .burger-pricing, .burger-image, .meal-name, .meal-price { display: block; }
+.option-btn small { margin-top: 4px; }
+
+.config-section { scroll-margin-top: 12px; opacity: 1; transform: none; }
+.cart-section { scroll-margin-top: 12px; }
+.cart-item-name, .cart-item-details, .cart-item-comment { overflow-wrap: anywhere; }
+.delivery-section, .whatsapp-section { display: block; }
+.delivery-options { grid-template-columns: 1fr; gap: 10px; }
+.address-label { display: block; font-weight: bold; color: #2c3e50; margin-bottom: 12px; }
+.address-label input { margin-top: 5px; min-height: 44px; }
+.whatsapp-message { font-size: 0.9em; margin: 10px 0 15px; }
+.whatsapp-button { display: block; text-align: center; font-weight: bold; background: #0b7a5c; }
+.error { color: #b3141d; font-weight: bold; margin-bottom: 10px; }
+.error:empty { display: none; }
+
+@media (max-width: 1024px) {
+    .cart-section { order: 0; }
+}
+
+/* A slim line on phones, so it never covers the menu */
+@media (max-width: 1300px) {
+    .vertical-progress-container {
+        top: 0;
+        width: 6px;
+        height: 100%;
+        transform: none;
+        border: 0;
+        border-radius: 0;
+    }
+    .vertical-progress-fill { border-radius: 0; }
+}
+
+@media (max-width: 768px) {
+    .main-content { padding: 10px; }
+    .config-section, .order-section { padding: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}
+
+.bottom-add-to-cart { white-space: nowrap; visibility: hidden; }
+.bottom-add-to-cart.show { visibility: visible; }
+.whatsapp-section details { margin-bottom: 14px; }
+
+@media (max-width: 480px) {
+    .bottom-add-to-cart { font-size: 1.1em; padding: 15px 22px; letter-spacing: 1px; }
+}

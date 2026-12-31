@@ -7,9 +7,11 @@ const Order = require('../order.js');
 
 const folder = path.join(__dirname, '../shops');
 const shops = {};
-fs.readdirSync(folder).forEach((file) => {
+const files = fs.readdirSync(folder).map((file) => path.join(folder, file));
+files.push(path.join(__dirname, '../fastfood/menu.js'));
+files.forEach((file) => {
     global.window = {};
-    require(path.join(folder, file));
+    require(file);
     shops[path.basename(file, '.js')] = global.window.SHOP;
     delete global.window;
 });

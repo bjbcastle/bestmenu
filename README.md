@@ -47,7 +47,7 @@ An item has an `id`, `name`, `desc`, `price`, and an `image` path or an emoji `i
 - `index.html`, `styles.css`: the page
 - `script.js`: draws the page and handles taps
 - `order.js`: prices, required choices and the WhatsApp message
-- `fastfood/`: the original step-by-step Best Burger site, kept as it was
+- `fastfood/`: a step-by-step version for burger and fast food places, with its own `menu.js`
 - `tests/`: run with `node --test` (needs Node.js, nothing to install)
 
 The prices are worked out on the customer's phone, so staff should check the total before confirming an order.
