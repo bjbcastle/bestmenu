@@ -43,8 +43,8 @@
             { id: 'none', name: 'No Side', hideInOrder: true },
             { id: 'meal_45', name: 'Meal: Chips & Onion Strings', price: 45 },
             { id: 'meal_60', name: 'Meal: Chips, Onion Strings + Soda', price: 60 },
-            { id: 'meal_80', name: 'Meal: Chips, Onion Strings + Milkshake', price: 80 },
-            { id: 'meal_99', name: 'Meal: Chips, Onion Strings + Gourmet Shake', price: 99 },
+            { id: 'meal_80', name: 'Meal: Chips, Onion Strings + Milk Shake', price: 80 },
+            { id: 'meal_99', name: 'Meal: Chips, Onion Strings + Fancy Milk Shake', price: 99 },
             ...individualSides
         ]
     };
@@ -53,9 +53,9 @@
     const drinks = [
         { id: 'soda', label: 'Choose your soda', type: 'one', showIf: { group: 'side', in: ['meal_60'] },
           choices: names(['Coke', 'Coke Zero', 'Fanta', 'Sprite', 'Cream Soda', 'Still Water', 'Sparkling Water']) },
-        { id: 'milkshake', label: 'Choose your milkshake', type: 'one', showIf: { group: 'side', in: ['meal_80'] },
+        { id: 'milkshake', label: 'Choose your milk shake', type: 'one', showIf: { group: 'side', in: ['meal_80'] },
           choices: names(['Chocolate', 'Strawberry', 'Vanilla', 'Lime', 'Bubblegum', 'Cookies & Cream', 'Salted Caramel']) },
-        { id: 'gourmet', label: 'Choose your gourmet shake', type: 'one', showIf: { group: 'side', in: ['meal_99'] },
+        { id: 'fancy_shake', label: 'Choose your fancy milk shake', type: 'one', showIf: { group: 'side', in: ['meal_99'] },
           choices: names(['Bar-One', 'Oreo', 'Milo', 'Peanut Butter', 'Fudge', 'Coffee']) }
     ];
 
@@ -66,10 +66,10 @@
     };
 
     const rest = [protein, side, ...drinks, extraSides];
-    const best = (a, b, c) => sizes([
+    const regular = (a, b, c) => sizes([
         { id: 'single', name: 'Single', price: a }, { id: 'double', name: 'Double', price: b }, { id: 'triple', name: 'Triple', price: c }
     ]);
-    const makulu = (a, b) => sizes([{ id: 'max', name: 'Max', price: a }, { id: 'ultra', name: 'Ultra', price: b }]);
+    const bigOne = (a, b) => sizes([{ id: 'max', name: 'Max', price: a }, { id: 'ultra', name: 'Ultra', price: b }]);
 
     window.SHOP = {
         name: 'Burger Builder', // Working name: change it here and the whole page follows.
@@ -87,14 +87,14 @@
         ],
         menu: [
             { category: 'Burgers', items: [
-                { id: 'classic', name: 'Classic Burger', desc: 'Our signature classic burger', icon: '🍔',
-                  options: [best(60, 85, 110), ...rest] },
-                { id: 'classic_topped', name: 'Classic With Toppings', desc: 'Our classic with your favourite toppings', icon: '🍔',
-                  options: [best(75, 99, 125), toppings, ...rest] },
-                { id: 'makulu_classic', name: 'MAKULU Burger', desc: 'Our premium jumbo burger', icon: '🍔',
-                  options: [makulu(85, 135), ...rest] },
-                { id: 'makulu_topped', name: 'MAKULU With Toppings', desc: 'Premium jumbo with toppings', icon: '🍔',
-                  options: [makulu(99, 149), toppings, ...rest] }
+                { id: 'original', name: 'The Original', desc: 'Our signature classic burger', icon: '🍔',
+                  options: [regular(60, 85, 110), ...rest] },
+                { id: 'loaded', name: 'The Loaded', desc: 'The Original with your favourite toppings', icon: '🍔',
+                  options: [regular(75, 99, 125), toppings, ...rest] },
+                { id: 'big_one', name: 'The Big One', desc: 'Our premium jumbo burger', icon: '🍔',
+                  options: [bigOne(85, 135), ...rest] },
+                { id: 'big_one_loaded', name: 'The Big One Loaded', desc: 'The Big One with your favourite toppings', icon: '🍔',
+                  options: [bigOne(99, 149), toppings, ...rest] }
             ] }
         ]
     };
