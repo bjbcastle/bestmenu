@@ -156,10 +156,10 @@ function drawOrderTypes() {
 }
 
 function drawFields() {
-    $('order-fields').replaceChildren(...(orderType.fields || []).map((field) => el('label', { className: 'field' },
+    $('order-fields').replaceChildren(...Order.fieldsFor(orderType).map((field) => el('label', { className: 'field' },
         field.label + (field.required ? '' : ' (optional)'),
         el('input', {
-            type: 'text', id: `field-${field.id}`, maxLength: 300, value: details[field.id] || '',
+            type: 'text', id: `field-${field.id}`, maxLength: 300, autocomplete: field.autocomplete || 'off', value: details[field.id] || '',
             oninput: (e) => { details[field.id] = e.target.value; drawCheckout(); }
         })
     )));

@@ -80,8 +80,9 @@
         orderTypes: [
             { id: 'collection', name: 'Collection', note: 'Pick up from store' },
             { id: 'delivery', name: 'Delivery', fee: 30, fields: [
-                { id: 'address', label: 'Delivery address', required: true },
-                { id: 'notes', label: 'Delivery notes, e.g. gate code' }
+                { id: 'address', label: 'Street address', required: true, autocomplete: 'street-address' },
+                { id: 'suburb', label: 'Suburb', required: true, autocomplete: 'address-level2' },
+                { id: 'notes', label: 'Unit, gate code or directions', messageLabel: 'Directions' }
             ] }
         ],
         menu: [

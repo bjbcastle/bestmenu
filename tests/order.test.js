@@ -66,9 +66,10 @@ test('message shows the fee, total, note and address', () => {
     const shop = shops['best-burger'];
     const cart = [{ item: find('best-burger', 'best_classic'), selection: { size: ['single'], protein: ['pure_beef'], side: ['none'] }, quantity: 2, note: 'no sauce & extra hot' }];
     const delivery = shop.orderTypes.find((t) => t.id === 'delivery');
-    assert.equal(Order.missingFields(delivery, { address: '  ' }).length, 1);
-    const message = Order.buildMessage(shop, cart, delivery, { address: '1 Main Rd' });
-    ['2 x Classic Best Burger: R120', 'Delivery fee: R30', 'Total: R150', 'no sauce & extra hot', 'Delivery address: 1 Main Rd']
+    assert.deepEqual(Order.missingFields(delivery, { address: '  ' }).map((f) => f.id), ['name', 'address', 'suburb']);
+    assert.deepEqual(Order.missingFields(shop.orderTypes[0], {}).map((f) => f.id), ['name']);
+    const message = Order.buildMessage(shop, cart, delivery, { name: 'Thandi', address: '1 Main Rd', suburb: 'Strand' });
+    ['2 x Classic Best Burger: R120', 'Delivery fee: R30', 'Total: R150', 'no sauce & extra hot', 'Name: Thandi', 'Street address: 1 Main Rd', 'Suburb: Strand']
         .forEach((text) => assert.ok(message.includes(text), text));
     assert.ok(!message.includes('No Side'));
     const link = new URL(Order.whatsappLink(shop.whatsapp, message));

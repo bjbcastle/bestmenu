@@ -2,6 +2,8 @@
 // Nothing here touches the page, so tests/order.test.js can run it in Node.
 (function (root) {
     const MAX_QUANTITY = 50;
+    // Every shop asks for this, whatever the order type.
+    const NAME_FIELD = { id: 'name', label: 'Your name', messageLabel: 'Name', required: true, autocomplete: 'name' };
 
     // A selection maps a group id to the list of chosen choice ids.
     function isVisible(group, selection) {
@@ -77,8 +79,12 @@
         return { subtotal, fee, total: subtotal + fee };
     }
 
+    function fieldsFor(orderType) {
+        return [NAME_FIELD, ...(orderType.fields || [])];
+    }
+
     function missingFields(orderType, details) {
-        return (orderType.fields || []).filter((f) => f.required && !(details[f.id] || '').trim());
+        return fieldsFor(orderType).filter((f) => f.required && !(details[f.id] || '').trim());
     }
 
     function buildMessage(shop, cart, orderType, details) {
@@ -95,9 +101,9 @@
             lines.push(`Subtotal: ${money(sum.subtotal)}`, `${orderType.name} fee: ${money(sum.fee)}`);
         }
         lines.push(`*Total: ${money(sum.total)}*`, '', `*${orderType.name}*`);
-        (orderType.fields || []).forEach((field) => {
+        fieldsFor(orderType).forEach((field) => {
             const value = (details[field.id] || '').trim();
-            if (value) lines.push(`${field.label.split(',')[0]}: ${value}`);
+            if (value) lines.push(`${field.messageLabel || field.label}: ${value}`);
         });
         return lines.join('\n');
     }
@@ -108,7 +114,7 @@
 
     const api = {
         MAX_QUANTITY, visibleGroups, defaultSelection, cleanSelection, missingGroups, unitPrice, fromPrice,
-        cleanQuantity, describe, lineTotal, totals, missingFields, buildMessage, whatsappLink
+        cleanQuantity, describe, lineTotal, totals, fieldsFor, missingFields, buildMessage, whatsappLink
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.Order = api;

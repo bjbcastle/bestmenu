@@ -28,7 +28,7 @@ Each shop is one file in `shops/`.
 | `whatsapp` | Number with country code, e.g. `27821234567`. If empty, WhatsApp asks the customer who to send to |
 | `currency` | Shown before prices, e.g. `R` |
 | `theme` | `main` and `accent` colours. White text sits on `main`, so keep it dark |
-| `orderTypes` | Ways to order, such as eat in, collection or delivery. Each can have a `fee` and `fields` to fill in |
+| `orderTypes` | Ways to order, such as eat in, collection or delivery. Each can have a `fee` and `fields` to fill in. The customer's name is always asked for |
 | `menu` | Categories, each with `items` |
 
 ### Menu items
@@ -47,6 +47,7 @@ An item has an `id`, `name`, `desc`, `price`, and an `image` path or an emoji `i
 - `index.html`, `styles.css`: the page
 - `script.js`: draws the page and handles taps
 - `order.js`: prices, required choices and the WhatsApp message
+- `fastfood/`: the original step-by-step Best Burger site, kept as it was
 - `tests/`: run with `node --test` (needs Node.js, nothing to install)
 
 The prices are worked out on the customer's phone, so staff should check the total before confirming an order.
