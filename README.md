@@ -1,157 +1,53 @@
-# Best Burger Online Ordering System
+# WhatsApp ordering page
 
-A modern, responsive web application for ordering burgers online with WhatsApp integration for order processing.
+A menu page for small restaurants and takeaways. Customers build an order on their phone and send it to the shop on WhatsApp.
 
-## Overview
+There is no server, no build step and no message fee: the order is sent from the customer's own WhatsApp.
 
-This is a complete burger ordering system that allows customers to build custom burgers, select sides and drinks, and generate WhatsApp orders for easy processing. The system features a step-by-step ordering process with visual progress tracking and mobile-optimized design.
+## Shops
 
-## User Interface Features
+Each shop is one file in `shops/`.
 
-### Progressive Ordering System
-- **Vertical Progress Bar**: Visual indication of order completion
-- **Step-by-step Process**: Guided ordering through 6 main steps
-- **Dynamic Sections**: Sections appear and activate as previous steps are completed
-- **Smart Validation**: Prevents progression until required selections are made
+| Shop | Address |
+| --- | --- |
+| Best Burger (default) | `index.html` |
+| Demo Asian Kitchen (made-up sample) | `index.html?shop=asian-demo` |
 
-### Modern Design Elements
-- **Responsive Layout**: Optimized for desktop, tablet, and mobile
-- **Gradient Backgrounds**: Eye-catching color schemes
-- **Smooth Animations**: Enhanced user experience with transitions
-- **Interactive Elements**: Hover effects and selection feedback
+## Add a shop
 
-### Mobile-First Approach
-- **Floating Add to Cart**: Sticky bottom button on mobile
-- **Touch-Friendly**: Large buttons and touch targets
-- **Adaptive Grid**: Responsive layouts for all screen sizes
+1. Copy `shops/asian-demo.js` to `shops/your-shop.js`. Use lowercase letters, numbers and dashes in the name.
+2. Change the details, menu and prices.
+3. Open `index.html?shop=your-shop`.
 
-## Order Management
+### Shop settings
 
-### Shopping Cart
-- **Real-time Updates**: Instant price calculations
-- **Detailed Breakdown**: Shows all selections and modifications
-- **Easy Removal**: One-click item removal
-- **Order Summary**: Clear total with itemized pricing
+| Setting | What it does |
+| --- | --- |
+| `name`, `tagline` | Shown at the top of the page |
+| `notice` | Optional message under the header |
+| `whatsapp` | Number with country code, e.g. `27821234567`. If empty, WhatsApp asks the customer who to send to |
+| `currency` | Shown before prices, e.g. `R` |
+| `theme` | `main` and `accent` colours. White text sits on `main`, so keep it dark |
+| `orderTypes` | Ways to order, such as eat in, collection or delivery. Each can have a `fee` and `fields` to fill in. The customer's name is always asked for |
+| `menu` | Categories, each with `items` |
 
-### Delivery Options
-- **Collection**: Free pickup from store
-- **Delivery**: R30 delivery fee with address collection
-- **Address Validation**: Required fields for delivery orders
+### Menu items
 
-### WhatsApp Integration
-- **Automatic Message Generation**: Formatted order details
-- **Contact Integration**: Direct link to business WhatsApp
-- **Order Details**: Complete breakdown including:
-  - Burger specifications
-  - Protein and toppings
-  - Sides and drinks
-  - Special instructions
-  - Delivery information
-  - Total pricing
+An item has an `id`, `name`, `desc`, `price`, and an `image` path or an emoji `icon`. It can also have `options`:
 
-## Technical Implementation
+| Setting | What it does |
+| --- | --- |
+| `type` | `one` means the customer must pick exactly one. `many` means pick any number, or none |
+| `choices` | Each has an `id`, `name` and optional `price`, which is added to the item's price |
+| `default` | The choice that is already picked |
+| `showIf` | Only show this option after another choice, e.g. drinks after a meal |
 
-### Frontend Technologies
-- **HTML5**: Semantic markup structure
-- **CSS3**: Modern styling with gradients, flexbox, and grid
-- **JavaScript (ES6+)**: Interactive functionality and state management
+## Files
 
-### Key JavaScript Features
-- **State Management**: Global order configuration tracking
-- **Progress Tracking**: Step-by-step advancement system
-- **Price Calculation**: Dynamic pricing with add-ons
-- **Form Validation**: Ensures complete orders before submission
-- **URL Generation**: WhatsApp message formatting and link creation
+- `index.html`, `styles.css`: the page
+- `script.js`: draws the page and handles taps
+- `order.js`: prices, required choices and the WhatsApp message
+- `fastfood/`: the original step-by-step Best Burger site, kept as it was
+- `tests/`: run with `node --test` (needs Node.js, nothing to install)
 
-### CSS Highlights
-- **Custom Properties**: Consistent color scheme
-- **Flexbox/Grid Layouts**: Responsive design patterns
-- **CSS Animations**: Smooth transitions and micro-interactions
-- **Mobile Breakpoints**: Adaptive design for all devices
-
-## File Structure
-
-```
-├── index.html          # Main application structure
-├── styles.css          # All styling and responsive design
-├── script.js           # Application logic and interactivity
-└── README.md          # This documentation
-```
-
-## Setup and Deployment
-
-### Local Development
-1. Clone or download the project files
-2. Open `index.html` in a web browser
-3. No build process or dependencies required
-
-### Customization
-- **Phone Number**: Update WhatsApp number in `script.js` (line ~680)
-- **Menu Items**: Modify pricing in the `prices` object
-- **Styling**: Customize colors and layouts in `styles.css`
-- **Business Info**: Update header and contact details in `index.html`
-
-### Deployment
-- Static hosting compatible (GitHub Pages, Netlify, Vercel)
-- No server-side requirements
-- Works entirely in the browser
-
-## Browser Compatibility
-
-- ✅ Chrome (recommended)
-- ✅ Firefox
-- ✅ Safari
-- ✅ Edge
-- ✅ Mobile browsers (iOS Safari, Chrome Mobile)
-
-## Future Enhancements
-
-### Potential Features
-- **Payment Integration**: Online payment processing
-- **User Accounts**: Order history and saved preferences
-- **Admin Panel**: Menu management and order tracking
-- **Real-time Updates**: Order status notifications
-- **Loyalty Program**: Points and rewards system
-- **Multi-language Support**: Additional language options
-
-### Technical Improvements
-- **Backend Integration**: Database for order management
-- **API Development**: RESTful services for data handling
-- **Progressive Web App**: Offline capabilities and app-like experience
-- **Analytics Integration**: User behavior tracking
-
-## Business Integration
-
-### WhatsApp Business Setup
-1. Set up WhatsApp Business account
-2. Update phone number in code
-3. Configure business hours and auto-responses
-4. Train staff on order processing workflow
-
-### Order Processing Workflow
-1. Customer completes order on website
-2. WhatsApp message generated with full order details
-3. Staff receives formatted order via WhatsApp
-4. Order confirmation sent to customer
-5. Preparation and delivery/pickup coordination
-
-## Support and Maintenance
-
-### Common Issues
-- **WhatsApp Link**: Ensure proper phone number format (+27...)
-- **Mobile Display**: Test on various devices and screen sizes
-- **Order Validation**: Verify all required fields are selected
-
-### Updates
-- Regular menu and pricing updates
-- Seasonal promotions and special offers
-- User experience improvements based on feedback
-
-## License
-
-This project is designed for Best Burger restaurant operations. Customise as needed for your business requirements.
-
----
-
-**Contact**: Update with your business contact information
-**WhatsApp**: +27829434327 (update in code as needed)
+The prices are worked out on the customer's phone, so staff should check the total before confirming an order.
