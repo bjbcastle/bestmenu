@@ -46,7 +46,7 @@ An item has an `id`, `name`, `desc`, `price`, and an `image` path or an emoji `i
 
 Specials show at the top of the menu, only on their days and dates (South African time). Owners can edit them in a Google Sheet:
 
-1. Make a sheet with these headings in the first row: `Show`, `Name`, `Description`, `Price`, `Days`, `Starts`, `Ends`, `Choices`, `Picture`.
+1. Make a sheet with these headings in the first row: `Show`, `Name`, `Description`, `Price`, `Days`, `Starts`, `Ends`, `Choices`, `Deal`, `Picture`.
 2. In Google Sheets on a computer, open **File > Share > Publish to web**, pick the sheet and **Comma-separated values (.csv)**, and publish.
 3. Put that link in the shop's settings file as `specialsSheet: 'https://docs.google.com/...'`.
 
@@ -56,7 +56,8 @@ Specials show at the top of the menu, only on their days and dates (South Africa
 | `Name`, `Price` | Needed |
 | `Days` | `Tue`, `Mon, Wed`, `Mon to Fri`, `Weekends`, or empty for every day |
 | `Starts`, `Ends` | `31 Jan 2027`, `31/01/2027`, or empty |
-| `Choices` | Optional, e.g. `Rice, Noodles`. The customer picks one |
+| `Choices` | Optional, e.g. `Rice, Noodles`. Use `;` for a second choice: `Pork, Chicken; Rice, Noodles`. Use `+` if one costs more: `Chicken, Prawn +20` |
+| `Deal` | Optional, typed like `Buy 5 get 1 free`. Free portions are taken off the total |
 | `Picture` | Optional `https://` link to a photo |
 
 Add `check=1` to the page address to see every special and why it isn't showing, e.g. `?shop=asian-demo&check=1`.

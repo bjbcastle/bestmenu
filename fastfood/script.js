@@ -193,8 +193,11 @@ function drawFields() {
 
 // Runs on every change, so the WhatsApp message always matches the order on screen.
 function drawCheckout() {
-    const { fee, total } = Order.totals(cart, orderType);
-    $('cart-total').textContent = `Total: ${money(total)}${fee ? ` (with ${money(fee)} delivery)` : ''}`;
+    const { discount, fee, total } = Order.totals(cart, orderType);
+    $('deal-hint').textContent = Order.deals(cart).filter((deal) => deal.toAdd)
+        .map((deal) => `Add ${deal.toAdd} more ${deal.name} for free.`).join(' ');
+    const notes = [fee && `with ${money(fee)} delivery`, discount && `you save ${money(discount)}`].filter(Boolean);
+    $('cart-total').textContent = `Total: ${money(total)}${notes.length ? ` (${notes.join(', ')})` : ''}`;
     const message = Order.buildMessage(shop, cart, orderType, details);
     $('message').textContent = message;
     $('send').href = Order.whatsappLink(shop.whatsapp, message);

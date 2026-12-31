@@ -47,6 +47,26 @@ test('a special can be ordered, with its choice and cents', () => {
     const [item] = Specials.build([row({ price: '49.50', choices: 'Rice, Noodles, Rice' })], wednesday).items;
     assert.equal(Order.missingGroups(item, {}).length, 1);
     const shop = { name: 'Shop', currency: 'R' };
-    const message = Order.buildMessage(shop, [{ item, selection: { choice: ['Rice'] }, quantity: 3 }], { name: 'Collection' }, { name: 'Thandi' });
+    const message = Order.buildMessage(shop, [{ item, selection: { choice_0: ['Rice'] }, quantity: 3 }], { name: 'Collection' }, { name: 'Thandi' });
     assert.match(message, /3 x Special: Soup: R148\.50\n {3}- Rice/);
+});
+
+test('handles two choices and choices that cost more', () => {
+    const [item] = Specials.build([row({ price: '35', choices: 'Veg, Prawn +20; Rice, Noodles' })], wednesday).items;
+    assert.deepEqual(item.options.map((g) => g.label), ['Choose Veg or Prawn', 'Choose Rice or Noodles']);
+    assert.equal(Order.fromPrice(item), 35);
+    assert.equal(Order.unitPrice(item, { choice_0: ['Prawn'], choice_1: ['Rice'] }), 55);
+    assert.match(reason({ choices: 'Veg, Prawn + lots' }), /Choices not understood/);
+});
+
+test('buy 5 get 1 free counts mixed choices and hints when one is due', () => {
+    assert.match(reason({ deal: 'half price' }), /Deal not understood/);
+    const [item] = Specials.build([row({ price: '99', choices: 'Chicken, Pork', deal: 'Buy 5 get 1 free' })], wednesday).items;
+    const check = (chicken, pork) => {
+        const cart = [['Chicken', chicken], ['Pork', pork]].filter(([, n]) => n)
+            .map(([name, quantity]) => ({ item, selection: { choice_0: [name] }, quantity }));
+        return [Order.totals(cart).total / 99, Order.deals(cart)[0].toAdd];
+    };
+    assert.deepEqual([check(4, 0), check(5, 0), check(3, 3), check(7, 0), check(11, 0), check(6, 6)],
+        [[4, 0], [5, 1], [5, 0], [6, 0], [10, 1], [10, 0]]);
 });

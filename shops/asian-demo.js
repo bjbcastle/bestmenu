@@ -33,9 +33,9 @@
         ],
         // Used until the shop has its own sheet. See "Specials" in README.md.
         specials: [
-            { name: 'Dumpling Lunch', description: '6 chicken dumplings and an iced tea', price: '95', days: 'Mon to Fri' },
-            { name: 'Noodle Night', description: 'Any stir-fry with noodles', price: '89', days: 'Tue, Thu', choices: 'Chicken, Pork, Vegetable' },
-            { name: 'Weekend Feast for Two', description: '2 mains, spring rolls and green tea', price: '249', days: 'Weekends' }
+            { name: 'Crispy Spring Rolls', description: '3 pieces', price: '35', choices: 'Vegetable, Chicken +5, Prawn +15' },
+            { name: 'Sweet & Sour Special', description: 'Pork or chicken, with rice or noodles', price: '89', days: 'Mon to Fri', choices: 'Pork, Chicken; Rice, Noodles' },
+            { name: 'Stir-Fry Weekend', description: 'With rice', price: '89', days: 'Weekends', choices: 'Chicken, Pork', deal: 'Buy 5 get 1 free' }
         ],
         menu: [
             { category: 'Dim sum', items: [
