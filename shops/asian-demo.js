@@ -31,6 +31,12 @@
                 { id: 'notes', label: 'Unit, gate code or directions', messageLabel: 'Directions' }
             ] }
         ],
+        // Used until the shop has its own sheet. See "Specials" in README.md.
+        specials: [
+            { name: 'Crispy Spring Rolls', description: '3 pieces', price: '35', choices: 'Vegetable, Chicken +5, Prawn +15' },
+            { name: 'Sweet & Sour Special', description: 'Pork or chicken, with rice or noodles', price: '89', days: 'Mon to Fri', choices: 'Pork, Chicken; Rice, Noodles' },
+            { name: 'Stir-Fry Weekend', description: 'With rice', price: '89', days: 'Weekends', choices: 'Chicken, Pork', deal: 'Buy 5 get 1 free' }
+        ],
         menu: [
             { category: 'Dim sum', items: [
                 { id: 'chicken_dumplings', name: 'Chicken Dumplings', desc: 'Steamed, with soy and ginger', icon: '🥟', options: [pieces(45, 80)] },

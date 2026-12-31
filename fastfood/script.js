@@ -1,9 +1,8 @@
 // Step-by-step ordering. The menu comes from menu.js, and the prices, required
 // choices and WhatsApp message come from ../order.js, shared with the main page.
 const shop = window.SHOP;
-const items = shop.menu.flatMap((section) => section.items);
 const $ = (id) => document.getElementById(id);
-const money = (amount) => shop.currency + amount;
+const money = (amount) => Order.money(shop, amount);
 
 // Text goes in as text, never as HTML, so customer notes can't break the page.
 function el(tag, props = {}, ...children) {
@@ -44,11 +43,11 @@ function choiceButton(key, className, selected, onclick, ...children) {
 
 function drawItemStep() {
     return step('item', 1, 'Choose Your Burger', Boolean(item), el('div', { className: 'burger-types' },
-        ...items.map((it) => choiceButton(`item/${it.id}`, 'burger-type-card', it === item, () => chooseItem(it),
+        ...shop.menu.flatMap((section) => section.items).map((it) => choiceButton(`item/${it.id}`, 'burger-type-card', it === item, () => chooseItem(it),
             el('span', { className: 'burger-image' }, it.image ? el('img', { src: it.image, alt: '' }) : it.icon || '🍔'),
             el('span', { className: 'burger-type-name', textContent: it.name }),
             el('span', { className: 'burger-description', textContent: it.desc || '' }),
-            el('span', { className: 'burger-pricing', textContent: `From ${money(Order.fromPrice(it))}` })
+            el('span', { className: 'burger-pricing', textContent: `${it.special ? 'Special' : 'From'} ${money(Order.fromPrice(it))}` })
         ))));
 }
 
@@ -194,8 +193,11 @@ function drawFields() {
 
 // Runs on every change, so the WhatsApp message always matches the order on screen.
 function drawCheckout() {
-    const { fee, total } = Order.totals(cart, orderType);
-    $('cart-total').textContent = `Total: ${money(total)}${fee ? ` (with ${money(fee)} delivery)` : ''}`;
+    const { discount, fee, total } = Order.totals(cart, orderType);
+    $('deal-hint').textContent = Order.deals(cart).filter((deal) => deal.toAdd)
+        .map((deal) => `Add ${deal.toAdd} more ${deal.name} for free.`).join(' ');
+    const notes = [fee && `with ${money(fee)} delivery`, discount && `you save ${money(discount)}`].filter(Boolean);
+    $('cart-total').textContent = `Total: ${money(total)}${notes.length ? ` (${notes.join(', ')})` : ''}`;
     const message = Order.buildMessage(shop, cart, orderType, details);
     $('message').textContent = message;
     $('send').href = Order.whatsappLink(shop.whatsapp, message);
@@ -224,3 +226,4 @@ $('send').addEventListener('click', checkBeforeSend);
 draw();
 drawOrderTypes();
 drawCart();
+Specials.addTo(shop, draw);

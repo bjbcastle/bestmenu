@@ -16,7 +16,7 @@ let cart = [];
 let current; // The dish open in the dialog: { item, selection }
 let orderType;
 const details = {};
-const money = (amount) => shop.currency + amount;
+const money = (amount) => Order.money(shop, amount);
 
 function loadShop() {
     const asked = new URLSearchParams(location.search).get('shop') || DEFAULT_SHOP;
@@ -39,6 +39,7 @@ function start() {
     drawMenu();
     drawOrderTypes();
     drawCart();
+    Specials.addTo(shop, drawMenu);
 }
 
 function drawMenu() {
@@ -182,16 +183,21 @@ function drawCart() {
             onclick: () => { cart = cart.filter((other) => other !== line); drawCart(); }
         })
     )));
-    $('cart-bar').textContent = `View order (${count}): ${money(Order.totals(cart).subtotal)}`;
+    $('cart-bar').textContent = `View order (${count}): ${money(Order.totals(cart).total)}`;
     drawCheckout();
 }
 
 // Runs on every change, so the WhatsApp message always matches the order on screen.
 function drawCheckout() {
-    const { subtotal, fee, total } = Order.totals(cart, orderType);
+    const { subtotal, discount, fee, total } = Order.totals(cart, orderType);
+    const deals = Order.deals(cart);
+    const toAdd = deals.filter((deal) => deal.toAdd);
+    $('deal-hint').textContent = toAdd.map((deal) => `Add ${deal.toAdd} more ${deal.name} for free.`).join(' ');
     const row = (label, amount) => el('div', {}, el('dt', { textContent: label }), el('dd', { textContent: money(amount) }));
     $('totals').replaceChildren(
-        ...(fee ? [row('Subtotal', subtotal), row(`${orderType.name} fee`, fee)] : []),
+        ...(fee || discount ? [row('Subtotal', subtotal)] : []),
+        ...deals.filter((deal) => deal.saving).map((deal) => row(deal.text, -deal.saving)),
+        ...(fee ? [row(`${orderType.name} fee`, fee)] : []),
         row('Total', total)
     );
     const message = Order.buildMessage(shop, cart, orderType, details);

@@ -1114,3 +1114,6 @@ button { color: inherit; }
 @media (max-width: 480px) {
     .bottom-add-to-cart { font-size: 1.1em; padding: 15px 22px; letter-spacing: 1px; }
 }
+
+.deal-hint { background: #fff6d6; padding: 10px 12px; border-radius: 10px; margin: 12px 0; font-weight: 600; }
+.deal-hint:empty { display: none; }

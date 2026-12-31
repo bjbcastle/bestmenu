@@ -73,10 +73,31 @@
         return unitPrice(line.item, line.selection) * line.quantity;
     }
 
+    // "Buy 5 get 1 free" counts every portion of the same special, even when the
+    // choices differ, and takes off the cheapest ones. toAdd is how many more
+    // portions the customer can still add for free.
+    function deals(cart) {
+        const items = [...new Set(cart.map((line) => line.item))].filter((item) => item.deal);
+        return items.map((item) => {
+            const { buy, free } = item.deal;
+            const prices = cart.filter((line) => line.item === item)
+                .flatMap((line) => Array(line.quantity).fill(unitPrice(item, line.selection))).sort((a, b) => a - b);
+            const extra = prices.length % (buy + free);
+            const freeCount = Math.floor(prices.length / (buy + free)) * free + Math.max(0, extra - buy);
+            return {
+                name: item.name,
+                text: `${item.name}: ${freeCount} free`,
+                saving: prices.slice(0, freeCount).reduce((sum, price) => sum + price, 0),
+                toAdd: extra >= buy ? buy + free - extra : 0
+            };
+        });
+    }
+
     function totals(cart, orderType) {
         const subtotal = cart.reduce((sum, line) => sum + lineTotal(line), 0);
+        const discount = deals(cart).reduce((sum, deal) => sum + deal.saving, 0);
         const fee = (orderType && orderType.fee) || 0;
-        return { subtotal, fee, total: subtotal + fee };
+        return { subtotal, discount, fee, total: subtotal - discount + fee };
     }
 
     function fieldsFor(orderType) {
@@ -87,20 +108,27 @@
         return fieldsFor(orderType).filter((f) => f.required && !(details[f.id] || '').trim());
     }
 
+    // R99 stays R99, and R99.5 becomes R99.50.
+    function money(shop, amount) {
+        const rounded = Math.round(amount * 100) / 100;
+        const size = Math.abs(rounded);
+        return (rounded < 0 ? '-' : '') + shop.currency + (Number.isInteger(size) ? size : size.toFixed(2));
+    }
+
     function buildMessage(shop, cart, orderType, details) {
-        const money = (amount) => shop.currency + amount;
+        const rand = (amount) => money(shop, amount);
         const lines = [`*New order: ${shop.name}*`, ''];
         cart.forEach((line, index) => {
-            lines.push(`${index + 1}. ${line.quantity} x ${line.item.name}: ${money(lineTotal(line))}`);
+            lines.push(`${index + 1}. ${line.quantity} x ${line.item.special ? 'Special: ' : ''}${line.item.name}: ${rand(lineTotal(line))}`);
             describe(line.item, line.selection).forEach((text) => lines.push(`   - ${text}`));
             if (line.note) lines.push(`   Note: ${line.note}`);
         });
         const sum = totals(cart, orderType);
         lines.push('');
-        if (sum.fee) {
-            lines.push(`Subtotal: ${money(sum.subtotal)}`, `${orderType.name} fee: ${money(sum.fee)}`);
-        }
-        lines.push(`*Total: ${money(sum.total)}*`, '', `*${orderType.name}*`);
+        if (sum.fee || sum.discount) lines.push(`Subtotal: ${rand(sum.subtotal)}`);
+        deals(cart).filter((deal) => deal.saving).forEach((deal) => lines.push(`${deal.text}: -${rand(deal.saving)}`));
+        if (sum.fee) lines.push(`${orderType.name} fee: ${rand(sum.fee)}`);
+        lines.push(`*Total: ${rand(sum.total)}*`, '', `*${orderType.name}*`);
         fieldsFor(orderType).forEach((field) => {
             const value = (details[field.id] || '').trim();
             if (value) lines.push(`${field.messageLabel || field.label}: ${value}`);
@@ -114,7 +142,7 @@
 
     const api = {
         MAX_QUANTITY, visibleGroups, defaultSelection, cleanSelection, missingGroups, unitPrice, fromPrice,
-        cleanQuantity, describe, lineTotal, totals, fieldsFor, missingFields, buildMessage, whatsappLink
+        cleanQuantity, describe, lineTotal, deals, totals, fieldsFor, missingFields, money, buildMessage, whatsappLink
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.Order = api;
