@@ -23,9 +23,7 @@
         currency: 'R',
         theme: { main: '#0f5c4d', accent: '#f2b84b' },
         orderTypes: [
-            { id: 'table', name: 'Eat in', note: 'We bring it to your table', fields: [
-                { id: 'table', label: 'Table number', required: true }
-            ] },
+            { id: 'eat_in', name: 'Eat in', note: 'Enjoy it here with us' },
             { id: 'collection', name: 'Collection', note: 'Pick up from us' },
             { id: 'delivery', name: 'Delivery', fee: 35, fields: [
                 { id: 'address', label: 'Street address', required: true, autocomplete: 'street-address' },
