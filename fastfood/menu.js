@@ -85,6 +85,10 @@
                 { id: 'notes', label: 'Unit, gate code or directions', messageLabel: 'Directions' }
             ] }
         ],
+        specials: [
+            { name: 'Two for Tuesday', description: '2 single Originals', price: '99', days: 'Tue' },
+            { name: 'Lunch Combo', description: 'Single Original, regular chips and a soda', price: '89', days: 'Mon to Fri', choices: 'Coke, Coke Zero, Fanta, Sprite' }
+        ],
         menu: [
             { category: 'Burgers', items: [
                 { id: 'original', name: 'The Original', desc: 'Our signature classic burger', icon: '🍔',

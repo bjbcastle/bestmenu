@@ -87,20 +87,26 @@
         return fieldsFor(orderType).filter((f) => f.required && !(details[f.id] || '').trim());
     }
 
+    // R99 stays R99, and R99.5 becomes R99.50.
+    function money(shop, amount) {
+        const rounded = Math.round(amount * 100) / 100;
+        return shop.currency + (Number.isInteger(rounded) ? rounded : rounded.toFixed(2));
+    }
+
     function buildMessage(shop, cart, orderType, details) {
-        const money = (amount) => shop.currency + amount;
+        const rand = (amount) => money(shop, amount);
         const lines = [`*New order: ${shop.name}*`, ''];
         cart.forEach((line, index) => {
-            lines.push(`${index + 1}. ${line.quantity} x ${line.item.name}: ${money(lineTotal(line))}`);
+            lines.push(`${index + 1}. ${line.quantity} x ${line.item.special ? 'Special: ' : ''}${line.item.name}: ${rand(lineTotal(line))}`);
             describe(line.item, line.selection).forEach((text) => lines.push(`   - ${text}`));
             if (line.note) lines.push(`   Note: ${line.note}`);
         });
         const sum = totals(cart, orderType);
         lines.push('');
         if (sum.fee) {
-            lines.push(`Subtotal: ${money(sum.subtotal)}`, `${orderType.name} fee: ${money(sum.fee)}`);
+            lines.push(`Subtotal: ${rand(sum.subtotal)}`, `${orderType.name} fee: ${rand(sum.fee)}`);
         }
-        lines.push(`*Total: ${money(sum.total)}*`, '', `*${orderType.name}*`);
+        lines.push(`*Total: ${rand(sum.total)}*`, '', `*${orderType.name}*`);
         fieldsFor(orderType).forEach((field) => {
             const value = (details[field.id] || '').trim();
             if (value) lines.push(`${field.messageLabel || field.label}: ${value}`);
@@ -114,7 +120,7 @@
 
     const api = {
         MAX_QUANTITY, visibleGroups, defaultSelection, cleanSelection, missingGroups, unitPrice, fromPrice,
-        cleanQuantity, describe, lineTotal, totals, fieldsFor, missingFields, buildMessage, whatsappLink
+        cleanQuantity, describe, lineTotal, totals, fieldsFor, missingFields, money, buildMessage, whatsappLink
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.Order = api;

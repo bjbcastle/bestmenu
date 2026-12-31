@@ -16,7 +16,7 @@ let cart = [];
 let current; // The dish open in the dialog: { item, selection }
 let orderType;
 const details = {};
-const money = (amount) => shop.currency + amount;
+const money = (amount) => Order.money(shop, amount);
 
 function loadShop() {
     const asked = new URLSearchParams(location.search).get('shop') || DEFAULT_SHOP;
@@ -39,6 +39,7 @@ function start() {
     drawMenu();
     drawOrderTypes();
     drawCart();
+    Specials.addTo(shop, drawMenu);
 }
 
 function drawMenu() {

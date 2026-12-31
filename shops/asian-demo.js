@@ -31,6 +31,12 @@
                 { id: 'notes', label: 'Unit, gate code or directions', messageLabel: 'Directions' }
             ] }
         ],
+        // Used until the shop has its own sheet. See "Specials" in README.md.
+        specials: [
+            { name: 'Dumpling Lunch', description: '6 chicken dumplings and an iced tea', price: '95', days: 'Mon to Fri' },
+            { name: 'Noodle Night', description: 'Any stir-fry with noodles', price: '89', days: 'Tue, Thu', choices: 'Chicken, Pork, Vegetable' },
+            { name: 'Weekend Feast for Two', description: '2 mains, spring rolls and green tea', price: '249', days: 'Weekends' }
+        ],
         menu: [
             { category: 'Dim sum', items: [
                 { id: 'chicken_dumplings', name: 'Chicken Dumplings', desc: 'Steamed, with soy and ginger', icon: '🥟', options: [pieces(45, 80)] },
